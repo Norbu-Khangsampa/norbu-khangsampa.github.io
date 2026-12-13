@@ -31,14 +31,14 @@
  <span class="tape">Personal build, spring 2026</span>
  <h1 class="wide cs-title">Pi Sentinel</h1>
  <p class="cs-lede">A camera that keeps a colored target centered by turning itself with a servo.</p>
- <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, so the camera doesn't twitch back and forth over small errors. It runs headless and starts at boot.</p>
+ <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, so the camera doesn't twitch back and forth over small errors. It runs headless, and a systemd service can start it at boot.</p>
  <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/test-plan.md">Test plan and raw data</a></div>
  <p class="cs-status small">Status, December 2026: the camera pipeline and the control loop are measured. The servo isn't turning the camera yet. The last bench session found that fault, so the tracking tests are waiting on the fix.</p>
 </section>
 
 <section class="cs-sec" aria-labelledby="try-title">
  <h2 class="wide" id="try-title">Try the tracking rule</h2>
- <div class="cs-body"><p>Move the orange target across the camera frame. The readout shows the servo step the firmware would send for that frame: nothing inside the hold zone, and 0.05° per pixel of offset outside it, toward the target.</p></div>
+ <div class="cs-body"><p>Move the orange target across the camera frame. The readout shows the servo step the code would send for that frame: nothing inside the hold zone, and 0.05° per pixel of offset outside it, toward the target.</p></div>
  <figure class="trk">
   <div class="trk-panel">
    <p class="trk-hud" aria-hidden="true"><span>Offset <b data-out="off">+048 px</b></span><span>Hold zone <b>±20 px</b></span><span>Gain <b>0.05° per px</b></span><span>Servo step <b data-out="cmd">−2.40°</b></span></p>
@@ -58,11 +58,11 @@
      <circle class="trk-pivot" cx="320" cy="340" r="4"/>
     </svg>
    </div>
-   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the firmware's rule</span></div>
-   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the firmware changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
+   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the rule in sentinel.py</span></div>
+   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the code changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
    <p class="sr-only" role="status" data-out="announce"></p>
   </div>
-  <figcaption class="small soft">The panel above the servo is the 640 px camera frame; the shaded band is the hold zone. It shows one frame's command from the firmware, not the camera panning, because the camera's field of view hasn't been measured.</figcaption>
+  <figcaption class="small soft">The panel above the servo is the 640 px camera frame; the shaded band is the hold zone. It shows one frame's command from the code, not the camera panning, because the camera's field of view hasn't been measured.</figcaption>
  </figure>
 </section>
 
@@ -90,8 +90,8 @@
    <p class="cap soft">Camera throughput at 640×480: 894 frames in each of three 30-second runs.</p>
   </div>
   <div class="plate"><i></i><div class="ph">Bench session, 8 December 2026</div>
-   <dl><div><dt>Detect and decide</dt><dd>1.7 ms mean, 1.8 ms 95th percentile per frame</dd></div>
-   <div><dt>Loop rate</dt><dd>30.0 FPS with tracking running</dd></div>
+   <dl><div><dt>Detect and decide</dt><dd>1.7 ms mean, 1.8 ms 95th percentile per frame, target out of view</dd></div>
+   <div><dt>Loop rate</dt><dd>30.0 FPS with the control loop running</dd></div>
    <div><dt>Servo pulses</dt><dd>1.17 ms at 60°, 1.83 ms at 120°, 50 Hz</dd></div>
    <div><dt>Power</dt><dd>No under-voltage or throttling, CPU 46.6 °C</dd></div></dl></div>
  </div>
@@ -101,7 +101,7 @@
  <h2 class="wide" id="wrong-title">What went wrong</h2>
  <ul class="cs-list">
   <li><b>The servo isn't turning the camera.</b> The Pi sent the correct pulses, but the camera image shifted less than 1 px at every commanded angle. The cause is in the wiring, the power or the mounting, and it's the next thing to fix.</li>
-  <li><b>The target went undetected.</b> Old color limits found the target in 0% of frames. Recalibrating to a purple lid found it in 15 of 15 frames.</li>
+  <li><b>The target went undetected.</b> Old color limits found the target in 0% of frames. Recalibrating to a purple lid found it in 15 of 15 frames, but the lid filled 90% of the view, so the calibration has to be redone at 1 m.</li>
   <li><b>A check passed by mistake.</b> With the lid filling most of the view, the image-matching check reported movement it couldn't see. It now needs confident shifts on at least half the moves before it passes.</li>
  </ul>
  <h3 class="cs-h3">Next</h3>

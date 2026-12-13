@@ -433,7 +433,7 @@
                 </tr>
                 <tr>
                   <td>Malformed packet</td>
-                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked.</td>
+                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked. In the direct-serial version, an empty <code>&lt;&gt;</code> reuses leftover buffer bytes, so after <code>&lt;1,150&gt;</code> it sets the speed again.</td>
                   <td>Uno firmware framing, partly</td>
                 </tr>
               </tbody>

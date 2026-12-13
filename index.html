@@ -103,18 +103,18 @@
      <circle class="trk-pivot" cx="320" cy="340" r="4"/>
     </svg>
    </div>
-   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the firmware's rule</span></div>
-   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the firmware changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
+   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the rule in sentinel.py</span></div>
+   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the code changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
    <p class="sr-only" role="status" data-out="announce"></p>
   </div>
-  <figcaption class="small soft">The firmware's tracking rule, simulated: move the target and read the servo step it would command for that frame.</figcaption>
+  <figcaption class="small soft">The tracking rule from sentinel.py, simulated: move the target and read the servo step it would command for that frame.</figcaption>
  </figure></div>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
   <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
   <div class="metric"><span class="hl">±20 px</span></div>
   <p class="cap soft">The servo holds still while the target stays within 20 px of center, so the camera doesn't jitter.</p>
-  <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. It starts on its own at boot, with no screen attached.</p>
+  <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. Detection is measured, but the servo isn't turning the camera yet, so tracking hasn't been tested.</p>
   <div class="plate"><i></i><div class="ph">Vision tracker</div>
    <dl><div><dt>Vision</dt><dd>Raspberry Pi camera, OpenCV</dd></div>
    <div><dt>Finds the target by</dt><dd>Color threshold, largest shape</dd></div>
