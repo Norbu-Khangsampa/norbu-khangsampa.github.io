@@ -113,14 +113,14 @@
   <span class="tape">Personal build, spring 2026</span>
   <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
   <div class="metric"><span class="hl">±20 px</span></div>
-  <p class="cap soft">The servo holds still while the target stays within 20 px of center, so the camera doesn't jitter.</p>
-  <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. Detection is measured, but the servo isn't turning the camera yet, so tracking hasn't been tested.</p>
+  <p class="cap soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. That isn't tested on the hardware yet.</p>
+  <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. Detection is measured, but the servo isn't turning the camera yet, so tracking hasn't been tested. A new camera mount is designed in CAD and ready to 3D print.</p>
   <div class="plate"><i></i><div class="ph">Vision tracker</div>
    <dl><div><dt>Vision</dt><dd>Raspberry Pi camera, OpenCV</dd></div>
    <div><dt>Finds the target by</dt><dd>Color threshold, largest shape</dd></div>
    <div><dt>Steering</dt><dd>Proportional, 0.05° per px</dd></div>
    <div><dt>Hold zone</dt><dd>±20 px around center</dd></div>
-   <div><dt>Runs</dt><dd>At boot, as a systemd service</dd></div></dl></div>
+   <div><dt>Runs</dt><dd>Headless on a Raspberry Pi 5</dd></div></dl></div>
   <div class="plinks"><a class="link" href="projects/pi-sentinel.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Source on GitHub</a></div>
  </div>
 </section>
