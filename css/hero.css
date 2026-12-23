@@ -1,5 +1,5 @@
 /* hero: the name and text on the left, the drawing and its control panel on the right.
-   --rig is the drawing's width. On short screens it shrinks so the controls stay in view. */
+   --rig is the drawing's width. On short screens it shrinks so the phone, motor and readout stay in view. */
 .hero{--rig:min(58vw,1040px,max(720px,(100vh - 296px)*1.34));min-height:max(720px,calc(var(--rig)*.744 + 15.5rem))}
 .hero .name{font-size:clamp(56px,min(9.6vw,max(88px,38vh - 184px)),176px)}
 .hero .rig{top:-8px;width:var(--rig)}
@@ -66,7 +66,10 @@
  .hero .lede h2{font-size:1.25rem;line-height:1.75rem}
  .hero .lede p,.hero .acts .link{font-size:1.0625rem}
  .hero .acts .link{display:inline-flex;align-items:center;min-height:44px}
- .hero .rig{margin:var(--s6) 0 0;padding:0 var(--s5)}
+ .hero .acts{flex-direction:row;align-items:center;gap:var(--s5)}
+ .hero .acts .btn{flex:1}
+ .hero .acts .link{align-self:center}
+ .hero .rig{margin:var(--s4) 0 0;padding:0 var(--s5)}
  .hero-led{position:relative;left:auto;right:auto;top:auto;margin:var(--s4) 0 var(--s6);padding:var(--s4)}
  .hero-led .try{position:static;width:auto;height:auto;margin:0;clip:auto;white-space:normal;font-weight:600;color:var(--tape-ink)}
  .hero-led .dist{flex-direction:column;align-items:stretch;gap:var(--s2)}

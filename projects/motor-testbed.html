@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/project.css">
-<noscript><style>.menu,.mount-view,.mount-ctl,.mount-how,.trk-row{display:none!important}
+<noscript><style>.menu,.mount-view,.mount-ctl,.mount-how,.trk-row,.btn2{display:none!important}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:8px 16px}}</style></noscript>
 </head>
 <body>
@@ -46,9 +46,10 @@
   <picture><source srcset="../assets/photos/testbed-system-800.webp 800w, ../assets/photos/testbed-system-1200.webp 1200w, ../assets/photos/testbed-system.webp 1549w" sizes="(max-width:1000px) 100vw, 62vw" type="image/webp"><img src="../assets/photos/testbed-system.png" alt="The testbed from above: Arduino Uno at the top, breadboard below it with the potentiometer and the S8050 drive stage, the DC motor on the left, and the Raspberry Pi 5 on the right, joined to the Uno by a USB cable." width="1549" height="896" fetchpriority="high"></picture>
   <!-- Marker positions are percentages of the 1549 x 896 cutout -->
   <ol class="callouts" aria-hidden="true">
-   <li style="--x: 36.5%; --y: 65.9%"><span>1</span></li>
-   <li class="is-below" style="--x: 31%; --y: 69.3%"><span>2</span></li>
-   <li style="--x: 90.8%; --y: 36.6%"><span>3</span></li>
+   <li style="--x: 37.7%; --y: 37.1%"><span>1</span></li>
+   <li style="--x: 36.5%; --y: 65.9%"><span>2</span></li>
+   <li class="is-below" style="--x: 31%; --y: 69.3%"><span>3</span></li>
+   <li style="--x: 90.8%; --y: 36.6%"><span>4</span></li>
   </ol>
  </div>
  </div>
@@ -58,9 +59,10 @@
   <div class="open-result"><p class="metric"><span class="hl">2002 ms</span></p>
    <p>In 20 trials it cut the motor 2002 ms after the last heartbeat (2003 ms once), against a 2000 ms limit.</p></div>
   <div class="plate cs-key"><i></i><div class="ph">On the bench</div>
-  <dl><div><dt>1</dt><dd>Potentiometer R2, 10k, wiper on A0</dd></div>
-  <div><dt>2</dt><dd>S8050 stage: R1 330 Ω from D9 into the base of Q1</dd></div>
-  <div><dt>3</dt><dd>Raspberry Pi 5 gateway, USB serial to the Uno</dd></div></dl></div>
+  <dl><div><dt>1</dt><dd>Arduino Uno, runs the watchdog</dd></div>
+  <div><dt>2</dt><dd>Potentiometer R2, 10k, wiper on A0</dd></div>
+  <div><dt>3</dt><dd>S8050 stage: R1 330 Ω from D9 into the base of Q1</dd></div>
+  <div><dt>4</dt><dd>Raspberry Pi 5 gateway, USB serial to the Uno</dd></div></dl></div>
  </div>
 </section>
 

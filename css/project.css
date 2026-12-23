@@ -88,6 +88,7 @@
 .is-sentinel{grid-template-rows:auto auto auto 1fr}
 .is-sentinel .open-title,.is-sentinel .open-sub,.is-sentinel .open-acts,.is-sentinel .cs-status{grid-column:1/8}
 .is-sentinel .open-sub{margin-top:var(--s3)}
+.open-status{display:none}   /* stacked layouts only: there the full status is far below */
 .is-sentinel .open-object{grid-column:8/-1;grid-row:1/5}
 .is-sentinel #mount,.is-sentinel .mount-still{height:clamp(480px,66vh,640px)}
 .is-sentinel .mount-ctl{max-width:480px;margin:var(--s3) auto}
@@ -156,6 +157,8 @@
  .bench-controls{grid-template-columns:minmax(0,1fr) auto}
  .bench-buttons{grid-column:1/-1;justify-self:start}
 }
+/* the wide architecture drawing needs the full width to keep its text at 14px */
+@media(max-width:1430px){.fig-side{display:block}}
 /* tablets: everything stacks, and the object follows the lede */
 @media(max-width:1200px){
  .cs-sec>*,.cs-sec>[class*=g-],.cs-sec>.g-4.is-last,.cs-sec.is-short>h2,.cs-sec.is-short>:not(h2){grid-column:1/-1}
@@ -181,6 +184,7 @@
  .is-hovercraft .open-sub{margin-top:var(--s6)}
  .is-hovercraft .open-acts{margin-top:var(--s5)}
  .is-sentinel .open-sub{margin-top:0}
+ .is-sentinel .open-status{display:block;margin-top:var(--s4)}
  .is-sentinel .open-acts{margin-top:0}
  .is-hovercraft .cs-lede{max-width:36ch}
  .cs-sec.is-short .cs-list{max-width:none}

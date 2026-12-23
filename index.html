@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tenzin Norbu Gurung","url":"https://norbu-khangsampa.github.io/","email":"mailto:norbukhangsampa11@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Kent State"},"address":{"@type":"PostalAddress","addressLocality":"Kent","addressRegion":"OH"},"sameAs":["https://www.linkedin.com/in/tenzin-norbu-gurung/","https://github.com/Norbu-Khangsampa"]}</script>
 <!-- Without JavaScript: show the menu links and pictures, hide what can't work -->
 <noscript><style>
-.menu,.hero-led,#hint,.mount-view,.mount-ctl,.mount-how,#race,#dither{display:none!important}
+.menu,.hero-led,#hint,.mount-view,.mount-ctl,.mount-how,#race,#dither,.btn2{display:none!important}
 @media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:0 16px}}
 </style></noscript>
 </head>
@@ -264,7 +264,7 @@
   <div class="lead-text">
    <div class="metric"><span class="hl">2002 ms</span></div>
    <p class="cap soft">From the last heartbeat to motor power off in 19 of 20 trials; the other took 2003 ms. In all 20, the Arduino ignored a restart command.</p>
-   <p class="d">The timer runs on the Arduino itself, so a crashed Pi or a closed browser tab can't leave the motor running under web control. Once it trips, the motor stays off until a person presses the reset button.</p>
+   <p class="d">The timer runs on the Arduino itself, so a crashed Pi or a dropped connection can't leave the motor running under web control. Once it trips, the motor stays off until a person presses the reset button.</p>
   </div>
  </div>
  <a class="lead-photo" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-bench-800.webp 800w, assets/photos/testbed-bench-1200.webp 1200w, assets/photos/testbed-bench.webp 1600w" sizes="100vw" type="image/webp"><img src="assets/motor-setup.jpg" width="1600" height="900" alt="The testbed on a dark table: a small DC motor, a breadboard and an Arduino Uno on the left, with a blue USB cable running to a Raspberry Pi 5 on the right." loading="lazy" decoding="async"></picture></a>
@@ -288,7 +288,7 @@
   <span class="tape">Team of six, spring 2025</span>
   <h3 class="wide" id="hovercraft-title">Hovercraft <br>competition</h3>
   <div class="metric"><span class="hl">2nd of 18</span></div>
-  <p class="cap soft">Placed second of eighteen teams. I led propulsion. The finished craft weighed 605&nbsp;g against an 800&nbsp;g limit.</p>
+  <p class="cap soft">Our team's place in the competition. I led propulsion. The finished craft weighed 605&nbsp;g against an 800&nbsp;g limit.</p>
   <p class="d">One shrouded fan lifts the craft and a second one pushes it. We built it from balsa and cardboard and stayed under the weight limit and the budget.</p>
   <div class="plinks"><a class="link log" href="projects/hovercraft.html">Read the build log</a><a class="link" href="assets/hovercraft-wrap-up-slides.pdf">Team wrap-up slides (PDF)</a></div>
  </div>
@@ -312,7 +312,7 @@
   <span class="tape">Personal build, spring 2026</span>
   <h3 class="wide" id="sentinel-title">Pi <br>Sentinel</h3>
   <div class="metric"><span class="hl">29.8 FPS</span></div>
-  <p class="cap soft">Measured camera speed at 640×480 over three 30-second runs. The detection and control code took 1.7 ms per frame on average, with the target out of view.</p>
+  <p class="cap soft">Camera speed, not tracking: measured at 640×480 over three 30-second runs. The detection and control code took 1.7 ms per frame on average, with the target out of view.</p>
   <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. It followed the target when I built it in spring 2026, but I didn't record it. When I set it up again in December to measure it, the servo stopped turning the camera. Detection is measured, and tracking is next. A new camera mount is designed in CAD and ready to 3D print.</p>
   <p class="hold small soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. How well it does that isn't measured yet.</p>
   <div class="plate"><i></i><div class="ph">Vision tracker</div>

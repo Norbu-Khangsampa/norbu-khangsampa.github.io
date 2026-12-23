@@ -91,6 +91,7 @@
     if (beats.some(function (b) { return b.start; })) return 'Start command sent.';
     if (state === 'run') {
       if (!linked()) return 'Out of range.\nMotor still on.';
+      if (distance < LATE && clock - lastLanding > F.HEARTBEAT_MS) return 'Heartbeat on its way.\nMotor on.';
       return distance < LATE ? 'Heartbeats on time.\nMotor on.' : 'Late, but under 2000 ms.\nMotor on.';
     }
     if (state === 'locked') {
@@ -259,8 +260,8 @@
     if (e.button !== 0 || held) return;
     var p = pointer(e);
     held = { id: e.pointerId, grab: p.x - lerp(NEAR_X, FAR_X, phoneAt), y: p.y, dy: 0 };
-    distance = phoneAt; phone.setPointerCapture(e.pointerId); phone.classList.add('is-held');
-    e.preventDefault(); act();
+    phone.setPointerCapture(e.pointerId); phone.classList.add('is-held');
+    e.preventDefault(); setBoth(phoneAt);
   });
   phone.addEventListener('pointermove', function (e) {
     if (!held || e.pointerId !== held.id) return;

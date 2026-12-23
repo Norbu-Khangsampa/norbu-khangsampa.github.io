@@ -198,7 +198,7 @@
     new ResizeObserver(kick).observe(c);
     if (intro) new IntersectionObserver(function (es, ob) {
       if (es[es.length - 1].isIntersecting) { ob.disconnect(); if (intro) { apartGoal = 0; kick(); } }
-    }, { threshold: 0.5 }).observe(c);
+    }, { threshold: 0.3 }).observe(c);
     draw();
     if (!stopped) img.remove();
   }
