@@ -9,8 +9,9 @@
 //   FAULT_LOCKOUT: web packets ignored;   D2 -> MANUAL_OFF
 // The page plays the dashboard: a heartbeat <H> every 200 ms while the link
 // is up. Timing constants and the frame-capped rotor come from the old hero
-// demo (js/motor.js). With reduced motion the rotor and LED stay still; the
-// state, PWM, timer and diagram still update.
+// demo (js/motor.js). The Pause button stops everything; using any other control
+// starts it again. With reduced motion the rotor and pulse strip stay still, and
+// the timer only counts while packets are missing, in 100 ms steps.
 (function () {
   var panel = document.querySelector('[data-bench]');
   if (!panel) return;
@@ -22,7 +23,6 @@
   var KNOB_FOLLOW = 12;      // counts, MANUAL_ON
   var KNOB_TAKEOVER = 75;    // counts, WEB_OVERRIDE -> MANUAL_ON
   var MAX_DEG_PER_MS = 0.36; // drawn rotor at PWM 255: one turn a second, 60 RPM
-  var LED_ON_MS = 90;
   // Pulse strip: a 160 x 30 scope showing the last 3 s, one square pulse per packet.
   // 3 s holds the last pulses, the 2002 ms gap and the trip line together.
   var TRACE_MS = 3000;
@@ -59,6 +59,7 @@
   var knob = q('[data-in="knob"]');
   var cut = q('[data-in="cut"]');
   var d2 = q('[data-in="d2"]');
+  var pause = q('[data-in="pause"]');
   var rotor = q('.m-rotor');
 
   // Firmware variables
@@ -74,12 +75,12 @@
   // Page side
   var linkUp = true;
   var nextBeat = lastPacket + HEARTBEAT_MS;
-  var blinkUntil = 0;
   var angle = 0;
   var rotorSpeed = 0;        // deg per ms; lags PWM like a real rotor
   var lastFrame = null;
   var running = false;
   var pausedAt = null;
+  var userPaused = false;
 
   function map(x) { return Math.round(x * 255 / 1023); }
   function pwm() { return state === S.ON || state === S.WEB ? speed : 0; }
@@ -115,7 +116,6 @@
   function receive(packet, now) {
     lastPacket = now;
     beats.push(now);
-    blinkUntil = now + LED_ON_MS;
     if (state === S.LOCK) return;                     // web is ignored while locked out
     if (packet.charAt(0) === '1') {
       if (packet.charAt(1) === ',') speed = Math.max(0, Math.min(255, parseInt(packet.slice(2), 10) || 0));
@@ -177,6 +177,7 @@
   function setPot(v) {
     v = Math.max(0, Math.min(1023, Math.round(v)));
     if (v === pot) return;
+    setPaused(false);
     pot = v;
     drawKnob();
   }
@@ -263,17 +264,23 @@
   // ---------- Every frame ----------
   function render(now, dt) {
     var p = pwm();
+    var still = reduceMotion.matches;
     put(out.pwm, String(p));
-    var shown = state === S.LOCK ? tripMs : Math.min(9999, Math.max(0, Math.round(now - lastPacket)));
-    put(out.since, ('000' + shown).slice(-4) + ' ms');
+    // Digits only when they say something: while packets arrive the gap is always
+    // under 200 ms, so the readout stays calm until one is missed
+    if (state !== S.LOCK && linkUp) {
+      put(out.since, 'under ' + HEARTBEAT_MS + ' ms');
+    } else {
+      var shown = state === S.LOCK ? tripMs : Math.min(9999, Math.max(0, Math.round(now - lastPacket)));
+      if (still && state !== S.LOCK) shown = Math.floor(shown / 100) * 100;
+      put(out.since, ('000' + shown).slice(-4) + ' ms');
+    }
     put(out.dog, state === S.WEB ? 'armed, trips after 2000 ms'
       : state === S.LOCK ? 'tripped, PWM 0'
       : 'not armed (web not in control)');
     put(out.hb, linkUp ? '200 ms' : 'none, link cut');
 
-    var still = reduceMotion.matches;
-    out.led.classList.toggle('is-dead', !linkUp);
-    out.led.classList.toggle('is-dim', linkUp && !still && now > blinkUntil);
+    out.led.classList.toggle('is-dead', !linkUp);   // steady while packets arrive, dark when they stop
     drawTrace(now, still);
 
     // The rotor eases toward the PWM speed: quick to spin up, slower to coast down.
@@ -317,7 +324,6 @@
       nextBeat += shift;
       for (var i = 0; i < beats.length; i++) beats[i] += shift;
       if (tripAt !== null) tripAt += shift;
-      blinkUntil = 0;
       pausedAt = null;
     }
     lastFrame = null;
@@ -330,8 +336,9 @@
   }
 
   // ---------- Controls ----------
-  web.addEventListener('input', function () { send('1,' + web.value); });
+  web.addEventListener('input', function () { setPaused(false); send('1,' + web.value); });
   cut.addEventListener('click', function () {
+    setPaused(false);
     linkUp = !linkUp;
     cut.setAttribute('aria-checked', String(!linkUp));
     if (linkUp) {
@@ -346,6 +353,7 @@
     }
   });
   d2.addEventListener('click', function () {
+    setPaused(false);
     if (state === S.OFF) {
       baseline = pot;
       setState(S.ON, 'D2: MANUAL_ON, the knob sets the speed.');
@@ -355,6 +363,18 @@
     } else {
       setState(S.OFF, 'D2: MANUAL_OFF, motor off.');
     }
+  });
+
+  // Pause freezes the simulated clock too, so a cut can be stopped half way and looked at
+  function setPaused(on) {
+    if (on === userPaused) return;
+    userPaused = on;
+    pause.textContent = on ? 'Play' : 'Pause';
+    update();
+  }
+  pause.addEventListener('click', function () {
+    setPaused(!userPaused);
+    say(userPaused ? 'Paused. Press Play or use any control to continue.' : 'Running. State: ' + state + '.');
   });
 
   // Keyboard shortcuts, live only while focus is inside the simulator, so a
@@ -369,10 +389,10 @@
     target.click();
   });
 
-  // Run only while the simulator is on screen and the tab is visible
+  // Run only while the simulator is on screen, the tab is visible and nobody paused it
   var onScreen = false;
   function update() {
-    if (onScreen && document.visibilityState === 'visible') start();
+    if (onScreen && !userPaused && document.visibilityState === 'visible') start();
     else stop();
   }
   document.addEventListener('visibilitychange', update);
