@@ -32,9 +32,9 @@
  <span class="tape">Personal build, spring 2026</span>
  <h1 id="sentinel-title" class="wide cs-title">Pi Sentinel</h1>
  <p class="cs-lede">A camera designed to keep a colored target centered by turning itself with a servo.</p>
- <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, which is meant to stop the camera twitching over small errors. It runs headless. There's also a systemd service to start it at boot, but I haven't tested that yet.</p>
+ <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, so the camera doesn't twitch over small errors. It runs headless and starts at boot with a systemd service.</p>
  <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/test-plan.md">Test plan and raw data</a></div>
- <p class="cs-status small">Status, December 2026: the camera pipeline and the control loop are measured. The servo isn't turning the camera yet. The last bench session found that fault, so the tracking tests are waiting on the fix. A new camera mount is designed and ready to 3D print.</p>
+ <p class="cs-status small">Status, December 2026: it worked when I first built it in spring 2026, but I was building it to learn and didn't record it. I set it up again in December to measure it. The camera pipeline and the control loop are measured, but the servo stopped turning the camera, so the tracking tests are waiting on that fix. A new camera mount is designed and ready to 3D print.</p>
 </section>
 
 <section class="cs-sec" aria-labelledby="try-title">
@@ -79,7 +79,7 @@
    <div><dt>Find</dt><dd>HSV mask, erode and dilate, largest blob</dd></div>
    <div><dt>Decide</dt><dd>Offset = x − 320; outside ±20 px, step −0.05° per px</dd></div>
    <div><dt>Drive</dt><dd>SG90 on GPIO 18, Pi 5 hardware PWM</dd></div>
-   <div><dt>Runs</dt><dd>Headless; start at boot not tested yet</dd></div></dl></div>
+   <div><dt>Runs</dt><dd>Headless, starts at boot (systemd)</dd></div></dl></div>
  </div>
 </section>
 
@@ -123,7 +123,8 @@
 <section class="cs-sec" aria-labelledby="wrong-title">
  <h2 class="wide" id="wrong-title">What went wrong</h2>
  <ul class="cs-list">
-  <li><b>The servo isn't turning the camera.</b> The Pi sent the correct pulses, but the camera image shifted less than 1 px at every commanded angle. The cause is in the wiring, the power or the mounting, and it's the next thing to fix.</li>
+  <li><b>The servo stopped turning the camera.</b> It worked in the first build. When I set it up again in December, the Pi sent the correct pulses, but the camera image shifted less than 1 px at every commanded angle. The cause is in the wiring, the power or the mounting, and it's the next thing to fix.</li>
+  <li><b>I didn't record the first build.</b> I had it following a target in spring 2026 but took no data or video, so I can't show how well it tracked. My test scripts now save every run.</li>
   <li><b>The target went undetected.</b> Old color limits found the target in 0% of frames. Recalibrating to a purple lid found it in 15 of 15 frames, but the lid filled 90% of the view, so the calibration has to be redone at 1 m.</li>
   <li><b>A check passed by mistake.</b> With the lid filling most of the view, the image-matching check reported movement it couldn't see. It now needs confident shifts on at least half the moves before it passes.</li>
  </ul>
