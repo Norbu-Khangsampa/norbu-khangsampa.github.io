@@ -3,7 +3,7 @@
 # Run from the repo root: sh scripts/check-design.sh
 fail=0
 PAGES="index.html projects/*.html"
-CSS="css/style.css css/motion.css"
+CSS="css/style.css css/motion.css css/hero.css css/project.css"
 
 check() {
   # $1 = description, $2 = extended regex, rest = files
