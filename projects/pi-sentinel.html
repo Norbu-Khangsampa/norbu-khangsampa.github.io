@@ -6,6 +6,7 @@
 <title>Pi Sentinel, build log: Tenzin Norbu Gurung</title>
 <meta name="description" content="A Raspberry Pi 5 camera that finds a colored target and turns an SG90 servo to keep it centered, with a ±20 px hold zone. Camera pipeline measured at 29.8 FPS at 640×480.">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://norbu-khangsampa.github.io/projects/pi-sentinel.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pi Sentinel, build log">
@@ -14,12 +15,15 @@
 <meta property="og:image" content="https://norbu-khangsampa.github.io/assets/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tenzin Norbu Gurung in large green capitals on light concrete, beside a photo of the motor testbed.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/archivo-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/motion.css">
 <link rel="stylesheet" href="../css/project.css">
+<noscript><style>.menu,.mount-view,.mount-ctl,.mount-how,.trk-row{display:none!important}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:8px 16px}}</style></noscript>
 </head>
 <body>
 
@@ -29,19 +33,30 @@
 
 <main id="main" class="cs">
 
-<section class="cs-head">
- <span class="tape">Personal build, spring 2026</span>
- <h1 id="sentinel-title" class="wide cs-title">Pi Sentinel</h1>
- <p class="cs-lede">A camera designed to keep a colored target centered by turning itself with a servo.</p>
- <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, so the camera doesn't twitch over small errors. It runs headless and starts at boot with a systemd service.</p>
- <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/test-plan.md">Test plan and raw data</a></div>
+<!-- Header: the 3D mount stands on the right. js/mount.js finds it by the ids mount, mount-names and apart. -->
+<section class="cs-open is-sentinel">
+ <div class="open-title">
+  <span class="tape">Personal build, spring 2026</span>
+  <h1 id="sentinel-title" class="wide cs-title">Pi<br> Sentinel</h1>
+  <p class="cs-lede">A camera designed to keep a colored target centered by turning itself with a servo.</p>
+ </div>
+ <figure class="open-object plotfig mount">
+  <div class="mount-view"><canvas id="mount" tabindex="0" role="application" aria-describedby="mount-note" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="../js/mount-data.js" data-still="../assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
+  <noscript><img class="mount-still" src="../assets/photos/camera-mount-assembled.webp" alt="CAD model of the camera mount"></noscript>
+  <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
+  <figcaption class="small soft" id="mount-note">The mount Binayak Silwal and I designed, in 3D from our CAD files. <span class="mount-how">Pull it apart, or drag or use the arrow keys to look around.</span> The servo is meant to turn the orange bracket<span class="mount-how">; here it follows your pointer</span>. Not printed yet.</figcaption>
+ </figure>
+ <p class="open-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, so the camera doesn't twitch over small errors. It runs headless and starts at boot with a systemd service.</p>
+ <div class="open-acts acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/test-plan.md">Test plan and raw data</a></div>
  <p class="cs-status small">Status, December 2026: it worked when I first built it in spring 2026, but I was building it to learn and didn't record it. I set it up again in December to measure it. The camera pipeline and the control loop are measured, but the servo stopped turning the camera, so the tracking tests are waiting on that fix. A new camera mount is designed and ready to 3D print.</p>
 </section>
 
 <section class="cs-sec" aria-labelledby="try-title">
- <h2 class="wide" id="try-title">Try the tracking rule</h2>
- <div class="cs-body"><p>Move the orange target across the camera frame. The readout shows the servo step the code would send for that frame: nothing inside the hold zone, and 0.05° per pixel of offset outside it, toward the target.</p></div>
- <figure class="trk">
+ <div class="g-4 cs-body">
+  <h2 class="wide" id="try-title">Try the tracking rule</h2>
+  <p>Move the orange target across the camera frame. The readout shows the servo step the code would send for that frame: nothing inside the hold zone, and 0.05° per pixel of offset outside it, toward the target.</p>
+ </div>
+ <figure class="trk g-8">
   <div class="trk-panel">
    <p class="trk-hud" aria-hidden="true"><span>Offset <b data-out="off">+048 px</b></span><span>Hold zone <b>±20 px</b></span><span>Gain <b>0.05° per px</b></span><span>Servo step <b data-out="cmd">−2.40°</b></span></p>
    <p class="trk-state" data-out="state" aria-hidden="true">Tracking: the servo steps toward the target.</p>
@@ -60,8 +75,9 @@
      <circle class="trk-pivot" cx="320" cy="340" r="4"/>
     </svg>
    </div>
-   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the rule in sentinel.py</span></div>
-   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the code changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
+   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button>
+   <span class="small note">Simulated with the rule in sentinel.py</span></div>
+   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys (Home and End go to the edges), or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the code changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
    <p class="sr-only" role="status" data-out="announce"></p>
   </div>
   <figcaption class="small soft">The panel above the servo is the 640 px camera frame; the shaded band is the hold zone. It shows one frame's command from the code, not the camera panning, because the camera's field of view hasn't been measured.</figcaption>
@@ -70,58 +86,47 @@
 
 <section class="cs-sec" aria-labelledby="how-title">
  <h2 class="wide" id="how-title">How it works</h2>
- <div class="cs-split">
-  <div class="cs-body">
-   <p>Each frame goes through four steps. A background thread keeps grabbing frames so the control loop never waits on the camera. The tracker masks the target's color in HSV, cleans the mask, and takes the center of the largest blob. The controller compares that center with the middle of the frame and nudges the servo only when the target has drifted out of the hold zone.</p>
-   <p>The hold zone is the point of the design. Without it, a target sitting almost still at center still produces a few pixels of noise every frame, and a proportional controller turns that noise into constant small servo moves.</p>
-  </div>
-  <div class="plate"><i></i><div class="ph">Vision tracker</div>
+ <div class="g-full cs-body two-col">
+  <p>Each frame goes through four steps. A background thread keeps grabbing frames so the control loop never waits on the camera. The tracker masks the target's color in HSV, cleans the mask, and takes the center of the largest blob. The controller compares that center with the middle of the frame and nudges the servo only when the target has drifted out of the hold zone.</p>
+  <p>The hold zone is the point of the design. Without it, a target sitting almost still at center still produces a few pixels of noise every frame, and a proportional controller turns that noise into constant small servo moves.</p>
+ </div>
+ <div class="plate is-flat g-full"><i></i><div class="ph">Vision tracker</div>
    <dl><div><dt>Capture</dt><dd>IMX219 camera, 640×480, Picamera2 thread</dd></div>
    <div><dt>Find</dt><dd>HSV mask, erode and dilate, largest blob</dd></div>
    <div><dt>Decide</dt><dd>Offset = x − 320; outside ±20 px, step −0.05° per px</dd></div>
    <div><dt>Drive</dt><dd>SG90 on GPIO 18, Pi 5 hardware PWM</dd></div>
    <div><dt>Runs</dt><dd>Headless, starts at boot (systemd)</dd></div></dl></div>
- </div>
 </section>
 
 <section class="cs-sec" aria-labelledby="measured-title">
- <h2 class="wide" id="measured-title">Measured so far</h2>
- <div class="cs-split">
-  <div>
-   <div class="metric"><span class="hl">29.8 FPS</span></div>
-   <p class="cap soft">Camera throughput at 640×480: 894 frames in each of three 30-second runs.</p>
-  </div>
-  <div class="plate"><i></i><div class="ph">Bench session, 8 December 2026</div>
+ <div class="g-5">
+  <h2 class="wide" id="measured-title">Measured so far</h2>
+  <div class="metric"><span class="hl">29.8 FPS</span></div>
+  <p class="cap soft">Camera throughput at 640×480: 894 frames in each of three 30-second runs.</p>
+ </div>
+ <div class="plate g-7"><i></i><div class="ph">Bench session, 8 December 2026</div>
    <dl><div><dt>Detect and decide</dt><dd>1.7 ms mean, 1.8 ms 95th percentile per frame, target out of view</dd></div>
    <div><dt>Loop rate</dt><dd>30.0 FPS with the control loop running</dd></div>
    <div><dt>Servo pulses</dt><dd>1.17 ms at 60°, 1.83 ms at 120°, 50 Hz</dd></div>
    <div><dt>Power</dt><dd>No under-voltage or throttling, CPU 46.6 °C</dd></div></dl></div>
- </div>
 </section>
 
 <section class="cs-sec" aria-labelledby="mount-title">
- <h2 class="wide" id="mount-title">Camera mount</h2>
- <div class="cs-split">
-  <div class="cs-body">
-   <p>Binayak Silwal and I designed a stand for the camera in Autodesk Inventor. The base and mast hold the servo still, and the camera bracket is screwed and pinned to the servo horn so it shouldn't slip.</p>
-   <p>The design is finished: all 9 parts modeled, the fit checked in CAD, and a drawing for each part. It hasn't been printed or tested yet.</p>
-   <p><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/camera-mount.md">Parts, sizes and printing notes</a></p>
-  </div>
-  <div class="plate"><i></i><div class="ph">Camera mount, CAD values</div>
+ <div class="g-7 cs-body">
+  <h2 class="wide" id="mount-title">Camera mount</h2>
+  <p>Binayak Silwal and I designed a stand for the camera in Autodesk Inventor. The base and mast hold the servo still, and the camera bracket is screwed and pinned to the servo horn so it shouldn't slip.</p>
+  <p>The design is finished: all 9 parts modeled, the fit checked in CAD, with 8 part drawings and an assembly drawing. It hasn't been printed or tested yet.</p>
+  <p><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/camera-mount.md">Parts, sizes and printing notes</a></p>
+ </div>
+ <div class="plate g-5"><i></i><div class="ph">Camera mount, CAD values</div>
    <dl><div><dt>Parts</dt><dd>5 printed, 4 bought</dd></div>
    <div><dt>Height</dt><dd>216 mm</dd></div>
    <div><dt>Base</dt><dd>160 mm across</dd></div>
    <div><dt>Weight</dt><dd>797 g with solid printed parts</dd></div>
    <div><dt>Status</dt><dd>Ready to 3D print</dd></div></dl></div>
- </div>
 </section>
-<div class="cs-mount"><figure class="plotfig mount">
-  <div class="mount-view"><canvas id="mount" tabindex="0" role="img" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="../js/mount-data.js" data-still="../assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
-  <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
-  <figcaption class="small soft">The mount Binayak Silwal and I designed, in 3D from our CAD files. Pull it apart, or drag or use the arrow keys to look around. The servo is meant to turn the orange bracket; here it follows your pointer. Not printed yet.</figcaption>
- </figure></div>
 
-<section class="cs-sec" aria-labelledby="wrong-title">
+<section class="cs-sec is-short" aria-labelledby="wrong-title">
  <h2 class="wide" id="wrong-title">What went wrong</h2>
  <ul class="cs-list">
   <li><b>The servo stopped turning the camera.</b> It worked in the first build. When I set it up again in December, the Pi sent the correct pulses, but the camera image shifted less than 1 px at every commanded angle. The cause is in the wiring, the power or the mounting, and it's the next thing to fix.</li>
@@ -129,11 +134,17 @@
   <li><b>The target went undetected.</b> Old color limits found the target in 0% of frames. Recalibrating to a purple lid found it in 15 of 15 frames, but the lid filled 90% of the view, so the calibration has to be redone at 1 m.</li>
   <li><b>A check passed by mistake.</b> With the lid filling most of the view, the image-matching check reported movement it couldn't see. It now needs confident shifts on at least half the moves before it passes.</li>
  </ul>
- <h3 class="cs-h3">Next</h3>
- <div class="cs-body"><p>For now, 12 tests with a fake camera and servo check the code on any computer. They can't show that the hardware works.</p><p>Next: fix the servo, print and fit the mount, then run the step-response test from the test plan: target fixed 1 m away, the servo started 15° off center, five runs from each side, settle time and overshoot reported as median and range.</p></div>
 </section>
 
-<section class="cs-sec" aria-labelledby="source-title">
+<section class="cs-sec is-short" aria-labelledby="next-title">
+ <h2 class="wide" id="next-title">Next</h2>
+ <div class="cs-body two-col">
+  <p>For now, 12 tests with a fake camera and servo check the code on any computer. They can't show that the hardware works.</p>
+  <p>Next: fix the servo, print and fit the mount, then run the step-response test from the test plan: target fixed 1 m away, the servo started 15° off center, five runs from each side, settle time and overshoot reported as median and range.</p>
+ </div>
+</section>
+
+<section class="cs-sec is-short" aria-labelledby="source-title">
  <h2 class="wide" id="source-title">Source</h2>
  <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code, test plan and raw data on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/next-session.md">Checklist for the next session</a><a class="link" href="../index.html#projects">All projects</a></div>
 </section>

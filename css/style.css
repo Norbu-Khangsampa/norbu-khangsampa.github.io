@@ -47,18 +47,16 @@ a{color:inherit;text-decoration:none}
 .lede p.m{margin:var(--s5) 0 var(--s6)}
 .acts{display:flex;align-items:center;gap:var(--s6)}
 
-/* section heads: a green rule and a big heading open Projects; the rest are a step smaller */
+/* section heads: one size, under a green rule. The lead project below is louder than its heading. */
 .sechead{padding:var(--s8) var(--s7) 0;border-top:2px solid var(--green)}
 .sechead h2{font-size:var(--t-title)}
-.sechead.is-main{padding-top:var(--s7)}
-.sechead.is-main h2{font-size:var(--t-section)}
 
 /* tape: the only badge, one per project */
 .tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font:700 16px/24px 'Archivo';font-stretch:87.5%;letter-spacing:.06em;padding:var(--s1) var(--s3);border-radius:var(--radius);
  text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 0 rgba(0,0,0,.5);background-image:linear-gradient(rgba(255,255,255,.06),rgba(0,0,0,.08))}
 
 /* lead project: title and result side by side, the bench photo edge to edge, the plate across its lower edge */
-.lead-top{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s5);padding:var(--s7) var(--s7)}
+.lead-top{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s5);padding:var(--s6) var(--s7) var(--s7)}
 .lead-top>div:first-child{grid-column:1/8}
 .lead-text{grid-column:8/13}
 .lead h3{font-size:var(--t-lead);margin-top:var(--s4)}
@@ -205,8 +203,8 @@ a.lead-photo:focus-visible{outline:4px solid var(--orange);outline-offset:-12px}
  .acts{flex-direction:column;align-items:stretch;gap:var(--s4)}.btn{text-align:center}
  .acts .link{align-self:flex-start}
  .rig{position:relative;right:auto;top:auto;width:112%;margin:var(--s4) 0 0 -6%;order:2}
- .sechead,.sechead.is-main{padding:var(--s7) var(--s5) 0}
- .lead-top{padding:var(--s6) var(--s5)}
+ .sechead{padding:var(--s7) var(--s5) 0}
+ .lead-top{padding:var(--s5) var(--s5) var(--s6)}
  .lead-foot{padding:0 var(--s5) var(--s8);margin-top:calc(-1*var(--s4))}
  .spread{padding:0 var(--s5) var(--s8)}
  .craft .obj{margin:0 calc(-1*var(--s3))}
