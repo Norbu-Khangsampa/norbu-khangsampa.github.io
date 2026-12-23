@@ -15,8 +15,9 @@
     var W = Math.round(svg.getBoundingClientRect().width) || 760;
     if (W === lastW) return;
     lastW = W;
+    cancelAnimationFrame(raf);
     var narrow = W < 520;
-    var H = narrow ? Math.round(W * 0.9) : Math.round(W * 520 / 760);
+    var H = narrow ? Math.round(W * 0.9) : Math.min(440, Math.round(W * 360 / 760));
     var px = 48, py = narrow ? 48 : 24, pw = W - px - 16, ph = H - py - 48;
     function X(t) { return px + t / D.span * pw; }
     function Y(v) { return py + ph - v / 1.6 * ph; }
@@ -67,7 +68,8 @@
       });
     };
   }
-  // Draw the curves at the speed the simulated motor would respond (2.5 s in all)
+  // The finished plot is always shown. The button draws the curves again at the speed the simulated motor would respond (2.5 s in all).
+  // With reduced motion the button is hidden in css/motion.css.
   function race() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     cancelAnimationFrame(raf);
@@ -79,9 +81,6 @@
     })();
   }
   document.getElementById('race').addEventListener('click', race);
-  new IntersectionObserver(function (es, ob) {
-    if (es[0].isIntersecting) { ob.disconnect(); race(); }
-  }, { threshold: 0.6 }).observe(svg);
   var pending = false;
   window.addEventListener('resize', function () {
     if (pending) return;

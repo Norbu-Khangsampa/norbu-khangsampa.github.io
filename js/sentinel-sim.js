@@ -98,7 +98,8 @@
     else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') next = offset + step;
     else if (ev.key === 'PageDown') next = offset - 40;
     else if (ev.key === 'PageUp') next = offset + 40;
-    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'Home') next = MIN_OFF;
+    else if (ev.key === 'End') next = MAX_OFF;
     if (next === null) return;
     ev.preventDefault();
     set(next, true);

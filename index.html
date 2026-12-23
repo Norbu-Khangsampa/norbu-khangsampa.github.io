@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tenzin Norbu Gurung, Mechatronics Engineering</title>
-<meta name="description" content="I build motor-control systems that stop safely when the network fails. Mechatronics Engineering at Kent State, class of 2028, looking for summer and fall 2027 internships and co-ops.">
+<meta name="description" content="I build motor controls that shut the motor off when the network drops. Mechatronics Engineering at Kent State, class of 2028, looking for summer and fall 2027 internships and co-ops.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tenzin Norbu Gurung, Mechatronics Engineering">
-<meta property="og:description" content="I build motor-control systems that stop safely when the network fails.">
+<meta property="og:description" content="I build motor controls that shut the motor off when the network drops.">
 <meta property="og:url" content="https://norbu-khangsampa.github.io/">
 <meta property="og:image" content="https://norbu-khangsampa.github.io/assets/og.png?v=5">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,14 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="canonical" href="https://norbu-khangsampa.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tenzin Norbu Gurung","url":"https://norbu-khangsampa.github.io/","email":"mailto:norbukhangsampa11@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Kent State"},"address":{"@type":"PostalAddress","addressLocality":"Kent","addressRegion":"OH"},"sameAs":["https://www.linkedin.com/in/tenzin-norbu-gurung/","https://github.com/Norbu-Khangsampa"]}</script>
+<!-- Without JavaScript: show the menu links and pictures, hide what can't work -->
+<noscript><style>
+.menu,.hero-led,#hint,.mount-view,.mount-ctl,.mount-how,#race,#dither,.btn2{display:none!important}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:0 16px}}
+</style></noscript>
 </head>
 <body>
 
@@ -31,7 +39,7 @@
 
 <section class="hero" id="top">
  <h1 class="wide name">Tenzin<br>Norbu<br>Gurung</h1>
- <div class="rig"><svg class="rig-img" viewBox="0 -270 1250 1200" role="img" aria-label="Illustration of the motor watchdog: a Raspberry Pi 5 sends heartbeats over a USB cable to an Arduino Uno, which drives a DC motor through a breadboard with an orange reset button.">
+ <div class="rig"><svg class="rig-img" viewBox="0 -270 1250 1200" role="img" aria-label="Illustration of the motor watchdog: a phone sends heartbeats over Wi-Fi to a Raspberry Pi 5, which passes them down a USB cable to an Arduino Uno. The Arduino drives a DC motor through a breadboard with an orange reset button.">
 <defs>
  <filter id="sh" x="-15%" y="-15%" width="140%" height="145%">
   <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b1"/><feOffset in="b1" dx="7" dy="13" result="o1"/>
@@ -122,7 +130,7 @@
 <circle cx="524" cy="620" r="10" fill="url(#steel)" stroke="#7E8689"/><path d="M518 620h12M524 614v12" stroke="#7E8689" stroke-width="1.5"/>
 <circle cx="548" cy="620" r="10" fill="url(#steel)" stroke="#7E8689"/><path d="M542 620h12M548 614v12" stroke="#7E8689" stroke-width="1.5"/>
 <rect x="500" y="478" width="18" height="18" rx="2" fill="#B9BFC1"/><circle cx="509" cy="487" r="5" fill="#2A2D2B"/>
-<rect x="530" y="520" width="7" height="5" fill="#F5B740"/><rect x="530" y="530" width="7" height="5" fill="#9BE07A"/>
+<rect x="530" y="520" width="7" height="5" fill="#C8860F"/><rect id="rx" x="529" y="519" width="9" height="7" fill="#FFD873"/><rect x="530" y="530" width="7" height="5" fill="#9BE07A"/>
 </g>
 <g filter="url(#sh)">
 <rect x="444" y="708" width="296" height="160" rx="4" fill="#F2F0E8"/>
@@ -131,7 +139,7 @@
 <rect x="452" y="738" width="280" height="44" fill="url(#holes)"/><rect x="452" y="794" width="280" height="44" fill="url(#holes)"/>
 <rect x="444" y="784" width="296" height="8" fill="#E2DFD5"/>
 </g>
-<g filter="url(#shs)"><rect x="470" y="742" width="38" height="38" rx="3" fill="#3E5FA0"/><circle cx="489" cy="761" r="13" fill="#F1F1EE"/><line x1="482" y1="761" x2="496" y2="761" stroke="#9AA0A0" stroke-width="2.5"/><rect x="540" y="800" width="30" height="30" rx="3" fill="#232624"/><circle cx="555" cy="815" r="10" fill="url(#cap)"/><path d="M604 752 a11 11 0 0 1 22 0 v6 h-22 Z" fill="#232624"/><rect x="640" y="810" width="34" height="10" rx="5" fill="#232624"/><rect x="666" y="810" width="5" height="10" fill="#D7DADB"/><rect x="650" y="748" width="40" height="11" rx="5" fill="#E6D2A6"/><rect x="658" y="748" width="4" height="11" fill="#C0392B"/><rect x="666" y="748" width="4" height="11" fill="#E39B2D"/><rect x="674" y="748" width="4" height="11" fill="#6B3E1E"/></g>
+<g filter="url(#shs)"><rect x="470" y="742" width="38" height="38" rx="3" fill="#3E5FA0"/><circle cx="489" cy="761" r="13" fill="#F1F1EE"/><line x1="482" y1="761" x2="496" y2="761" stroke="#9AA0A0" stroke-width="2.5"/><rect x="540" y="800" width="30" height="30" rx="3" fill="#232624"/><circle id="btncap" cx="555" cy="815" r="10" fill="url(#cap)"/><path d="M604 752 a11 11 0 0 1 22 0 v6 h-22 Z" fill="#232624"/><rect x="640" y="810" width="34" height="10" rx="5" fill="#232624"/><rect x="666" y="810" width="5" height="10" fill="#D7DADB"/><rect x="650" y="748" width="40" height="11" rx="5" fill="#E6D2A6"/><rect x="658" y="748" width="4" height="11" fill="#C0392B"/><rect x="666" y="748" width="4" height="11" fill="#E39B2D"/><rect x="674" y="748" width="4" height="11" fill="#6B3E1E"/></g>
 <path d="M514 768 C534 774 574 774 602 760" stroke="#3E9E5A" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
 <path d="M574 804 C594 798 624 798 640 812" stroke="#E8C51E" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
 <path d="M694 768 C706 788 706 808 694 826" stroke="#F2F2EF" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
@@ -191,6 +199,7 @@
 <rect x="990" y="486" width="56" height="42" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="494" width="40" height="26" rx="2" fill="#6F777A" opacity=".55"/>
 <rect x="990" y="534" width="56" height="42" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="542" width="40" height="26" rx="2" fill="#6F777A" opacity=".55"/>
 <rect x="990" y="582" width="56" height="48" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="590" width="40" height="32" rx="2" fill="#6F777A" opacity=".55"/>
+<rect x="801" y="504" width="28" height="22" rx="2" fill="url(#steel)" stroke="#7E8689"/>
 <rect x="796" y="624" width="22" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
 <rect x="834" y="624" width="26" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
 <rect x="872" y="624" width="26" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
@@ -199,7 +208,7 @@
 <circle id="btnring" cx="555" cy="815" r="19" fill="none" stroke="#F25C19" stroke-width="4" opacity="0"/>
 <circle id="btnhit" cx="555" cy="815" r="26" fill="transparent"/>
 </g>
-<g id="plug" filter="url(#shs)"><rect x="822" y="473" width="36" height="32" rx="4" fill="#24506F"/><rect x="806" y="478" width="16" height="22" rx="2" fill="#C3C9CB"/></g>
+<g filter="url(#shs)"><rect x="822" y="473" width="36" height="32" rx="4" fill="#24506F"/><rect x="806" y="478" width="16" height="22" rx="2" fill="#C3C9CB"/></g>
 <path d="M700 186 C660 330 458 250 458 452 V690 C458 742 452 768 428 768" stroke="#D63A2F" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#shs)"/>
 <path d="M729 206 C690 360 476 290 476 470 V716 C476 780 462 812 428 812" stroke="#232624" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#shs)"/>
 <g id="motor" transform="translate(880 -20) scale(1.2)">
@@ -211,72 +220,101 @@
 <path d="M-70.8 -127.7A146 146 0 0 1 70.8 -127.7L61.6 -111.1A127 127 0 0 0 -61.6 -111.1Z" fill="#F25C19"/>
 <circle r="50" fill="#2E312F"/><path d="M2.5 -47.9A48 48 0 0 1 44.8 -17.2L28.9 -11.1A31 31 0 0 0 1.6 -31.0Z" fill="#B8733F"/><path d="M46.4 -12.4A48 48 0 0 1 30.2 37.3L19.5 24.1A31 31 0 0 0 29.9 -8.0Z" fill="#B8733F"/><path d="M26.1 40.3A48 48 0 0 1 -26.1 40.3L-16.9 26.0A31 31 0 0 0 16.9 26.0Z" fill="#B8733F"/><path d="M-30.2 37.3A48 48 0 0 1 -46.4 -12.4L-29.9 -8.0A31 31 0 0 0 -19.5 24.1Z" fill="#B8733F"/><path d="M-44.8 -17.2A48 48 0 0 1 -2.5 -47.9L-1.6 -31.0A31 31 0 0 0 -28.9 -11.1Z" fill="#B8733F"/><circle r="29" fill="url(#steel)" stroke="#6F777A" stroke-width="1.5"/><path d="M-13 -10 H13 A16.4 16.4 0 1 1 -13 -10Z" fill="#5E6668"/></g>
 <circle r="170" fill="url(#gloss)" pointer-events="none"/></g>
+<g id="wifiline" fill="none" stroke="#1E3A2F" stroke-linecap="round" stroke-dasharray="1 13"><path id="wifi" d="M536 486 V392 Q536 368 560 368 H726" stroke-width="6"/><path id="wifistub" d="M722 368 h-44" stroke-width="6" opacity="0"/></g>
+<g id="airbeats"></g>
+<text id="hint"><tspan x="836" y="304">Drag the phone</tspan><tspan x="836" y="338">out of Wi-Fi range</tspan></text>
+<g id="phone" transform="translate(766 318) rotate(4)">
+<g id="phoneshadow" transform="translate(5 9)" fill="#000" fill-opacity=".03"><rect x="-30" y="-63" width="60" height="126" rx="2"/><rect x="-32" y="-65" width="64" height="130" rx="4"/><rect x="-34" y="-67" width="68" height="134" rx="6"/><rect x="-36" y="-69" width="72" height="138" rx="8"/><rect x="-38" y="-71" width="76" height="142" rx="10"/><rect x="-40" y="-73" width="80" height="146" rx="12"/><rect x="-42" y="-75" width="84" height="150" rx="14"/><rect x="-44" y="-77" width="88" height="154" rx="16"/><rect x="-46" y="-79" width="92" height="158" rx="18"/><rect x="-48" y="-81" width="96" height="162" rx="20"/><rect x="-50" y="-83" width="100" height="166" rx="22"/><rect x="-52" y="-85" width="104" height="170" rx="24"/></g>
+<rect x="38" y="-38" width="5" height="24" rx="2" fill="#7E8689"/><rect x="-43" y="-44" width="5" height="14" rx="2" fill="#7E8689"/><rect x="-43" y="-24" width="5" height="14" rx="2" fill="#7E8689"/>
+<rect x="-40" y="-73" width="80" height="146" rx="12" fill="url(#can)"/><rect x="-37.5" y="-70.5" width="75" height="141" rx="10" fill="#232624"/>
+<rect x="-33" y="-65" width="66" height="130" rx="6" fill="#0D1612"/><circle cx="0" cy="-58" r="2.6" fill="#2E312F"/>
+<g fill="none" stroke="#C7D2CC" stroke-width="4.5" stroke-linecap="round"><path id="arc1" d="M-6 -27a8.5 8.5 0 0 1 12 0"/><path id="arc2" d="M-12.5 -34a18 18 0 0 1 25 0"/><path id="arc3" d="M-19 -41a27 27 0 0 1 38 0"/></g><circle cy="-20" r="3.4" fill="#C7D2CC"/>
+<path id="nolink" d="M-17 -18L17 -46" stroke="#F25C19" stroke-width="5" stroke-linecap="round" opacity="0"/>
+<path id="pulse" d="M-26 8H-13L-7 -5L3 20L9 8H26" fill="none" stroke="#F25C19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 34H24" stroke="#5D6E66" stroke-width="4" stroke-linecap="round"/><path d="M-24 34H8" stroke="#C7D2CC" stroke-width="4" stroke-linecap="round"/><circle cx="8" cy="34" r="6" fill="#F3F5F5"/>
+<rect x="-14" y="55" width="28" height="3" rx="1.5" fill="#5D6E66"/>
+<path d="M-27 -65H12L-33 28V-59A6 6 0 0 1 -27 -65Z" fill="#FFFFFF" opacity=".07"/>
+<rect id="phonehit" x="-60" y="-90" width="120" height="180" fill="transparent"/>
+</g>
 </svg>
-  <div class="led hero-led" id="ledbox"><canvas id="led" width="232" height="48" aria-hidden="true"></canvas>
-   <p class="st" id="ledst" aria-live="polite">Link OK</p>
-   <div class="row"><button type="button" id="cut">Cut the link</button><button type="button" id="rst">Press reset</button><button type="button" id="hold">Pause</button></div>
-   <p class="small hero-note">Cut the link and see how long the motor takes to stop. Simulated with my Arduino code's timing rule.</p></div></div>
+  <div class="led hero-led" id="ledbox">
+   <p class="small sr-only try">Move the phone out of Wi-Fi range and watch the motor.</p>
+   <div class="meter"><canvas id="led" width="416" height="96" aria-hidden="true"></canvas><p class="small unit" id="unit">ms since last heartbeat</p></div>
+   <p class="st" id="ledst" aria-live="polite">Heartbeats on time.</p>
+   <div class="dist"><label class="small" for="dist">Distance from the Pi</label><input type="range" id="dist" min="0" max="100" step="5" value="0" aria-valuetext="Near"></div>
+   <div class="row"><button type="button" id="cut">Cut the link</button><button type="button" id="rst" aria-disabled="true">Reset</button><button type="button" id="go" aria-disabled="true">Start motor</button><button type="button" id="hold">Pause</button></div>
+   <p class="small hero-note">Simulated with my firmware's timing rule. The link delays are illustrative.</p></div></div>
  <div class="lede">
-  <h2>I build motor-control systems that stop safely when the network fails.</h2>
-  <p class="b">Firmware runs the motor, a Raspberry Pi supervises it, and a watchdog cuts power if the link goes silent for two seconds.</p>
+  <h2>I build motor controls that shut the motor off when the network drops.</h2>
+  <p class="b">An Arduino runs the motor and a Raspberry Pi connects it to the web. Under web control, if no heartbeat arrives for two seconds, the Arduino cuts the power. It did in all 20 bench trials.</p>
+  <p class="m">Mechatronics Engineering at Kent State, class of 2028. Looking for summer and fall 2027 internships and <span class="keep">co-ops</span>. Based in Kent, OH, and open to relocation.</p>
   <div class="acts"><a class="btn" href="assets/resume.pdf">Download resume</a><a class="link" href="mailto:norbukhangsampa11@gmail.com">Email me</a></div>
-  <p class="m small soft">Mechatronics Engineering at Kent State, class of 2028. Looking for summer and fall 2027 internships and co-ops. Based in Kent, OH, and open to relocation.</p>
  </div>
 </section>
 
 <div class="sechead" id="projects"><h2 class="wide">Projects</h2></div>
 
-<!-- 01 MOTOR WATCHDOG -->
-<section class="spread r" id="watchdog" aria-labelledby="watchdog-title">
- <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-system-800.webp 800w, assets/photos/testbed-system.webp 1549w" sizes="(max-width:1000px) 100vw, 56vw" type="image/webp"><img class="cut" src="assets/photos/testbed-system.png" width="1549" height="896" alt="" loading="lazy" decoding="async"></picture></a>
- <div class="info">
-  <span class="tape">Personal build, fall 2026</span>
-  <h3 class="wide" id="watchdog-title">Motor control watchdog</h3>
-  <div class="metric"><span class="hl">2002 ms</span></div>
-  <p class="cap soft">From link loss to motor stop in 19 of 20 trials; the other stopped at 2003 ms. All 20 stayed locked until reset.</p>
-  <p class="d">If the network drops, the motor stops by itself and stays stopped until a person resets it. The safety decision lives on the Arduino, so a crashed Pi or a closed browser tab can't leave the motor running.</p>
-  <div class="plate"><i></i><div class="ph">Watchdog unit</div>
+<!-- 01 MOTOR WATCHDOG: the lead, words first, then the bench photo edge to edge -->
+<section class="lead" id="watchdog" aria-labelledby="watchdog-title">
+ <div class="lead-top">
+  <div>
+   <span class="tape">Personal build, fall 2026</span>
+   <h3 class="wide" id="watchdog-title">Motor <br>control <br>watchdog</h3>
+  </div>
+  <div class="lead-text">
+   <div class="metric"><span class="hl">2002 ms</span></div>
+   <p class="cap soft">From the last heartbeat to motor power off in 19 of 20 trials; the other took 2003 ms. In all 20, the Arduino ignored a restart command.</p>
+   <p class="d">The timer runs on the Arduino itself, so a crashed Pi or a dropped connection can't leave the motor running under web control. Once it trips, the motor stays off until a person presses the reset button.</p>
+  </div>
+ </div>
+ <a class="lead-photo" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-bench-800.webp 800w, assets/photos/testbed-bench-1200.webp 1200w, assets/photos/testbed-bench.webp 1600w" sizes="100vw" type="image/webp"><img src="assets/motor-setup.jpg" width="1600" height="900" alt="The testbed on a dark table: a small DC motor, a breadboard and an Arduino Uno on the left, with a blue USB cable running to a Raspberry Pi 5 on the right." loading="lazy" decoding="async"></picture></a>
+ <div class="lead-foot">
+  <div class="plate is-flat"><i></i><div class="ph">Watchdog unit</div>
    <dl><div><dt>Controller</dt><dd>Arduino Uno, written in C</dd></div>
    <div><dt>Supervisor</dt><dd>Raspberry Pi 5 web dashboard</dd></div>
-   <div><dt>Safety rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
+   <div><dt>Timeout rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
    <div><dt>Reset</dt><dd>Physical button only</dd></div>
-   <div><dt>Tested</dt><dd>20 link-cut trials, logged to CSV</dd></div></dl></div>
-  <div class="plinks"><a class="link" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Source on GitHub</a></div>
+   <div><dt>Tested</dt><dd>20 lost-heartbeat trials, logged to CSV</dd></div></dl></div>
+  <div class="plinks"><a class="link" href="assets/demo-30s.mp4">Watch the 30-second demo</a><a class="link log" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Source on GitHub</a></div>
  </div>
 </section>
 
 <!-- 02 HOVERCRAFT -->
-<section class="spread" id="hovercraft" aria-labelledby="hovercraft-title">
- <a class="obj" href="projects/hovercraft.html" aria-label="Read the hovercraft build log"><picture><source srcset="assets/photos/hovercraft-800.webp 800w, assets/photos/hovercraft.webp 1073w" sizes="(max-width:1000px) 100vw, 56vw" type="image/webp"><img class="cut" src="assets/photos/hovercraft.png" width="1073" height="735" alt="The team's hovercraft: a balsa hull painted with red spots, the ESC and servo on a deck plank, and the propeller inside a round duct at the back." loading="lazy" decoding="async"></picture></a>
+<section class="spread craft" id="hovercraft" aria-labelledby="hovercraft-title">
+ <a class="obj" href="projects/hovercraft.html" aria-label="Read the hovercraft build log"><picture>
+<source srcset="assets/photos/hovercraft-cut-800.webp 800w, assets/photos/hovercraft-cut.webp 1078w" sizes="(max-width:1000px) 100vw, 60vw" type="image/webp">
+  <img class="cut" src="assets/photos/hovercraft-cut.webp" width="1078" height="786" alt="The team's hovercraft: a balsa base painted with red spots, the round lift shroud in the middle with the ESC and servo on a plank across it, the thrust ring and its propeller at the back, the rudder behind the ring, and two wooden arms at the front." loading="lazy" decoding="async"></picture></a>
  <div class="info">
   <span class="tape">Team of six, spring 2025</span>
-  <h3 class="wide" id="hovercraft-title">Hovercraft competition</h3>
+  <h3 class="wide" id="hovercraft-title">Hovercraft <br>competition</h3>
   <div class="metric"><span class="hl">2nd of 18</span></div>
-  <p class="cap soft">I led propulsion. The finished craft weighed 605 g against an 800 g limit.</p>
-  <p class="d">A light, steerable craft that placed second of eighteen teams while staying under its weight limit and its budget.</p>
-  <div class="plate"><i></i><div class="ph">Hovercraft</div>
-   <dl><div><dt>My role</dt><dd>Propulsion lead</dd></div>
-   <div><dt>Weight</dt><dd>605 g, limit 800 g</dd></div>
-   <div><dt>Thrust</dt><dd>Ducted propeller with an ESC</dd></div>
-   <div><dt>Steering</dt><dd>Servo-driven rudder</dd></div>
-   <div><dt>Budget</dt><dd>515.54 of 600 units spent</dd></div></dl></div>
-  <div class="plinks"><a class="link" href="projects/hovercraft.html">Read the build log</a><a class="link" href="assets/hovercraft-wrap-up-slides.pdf">Team wrap-up slides (PDF)</a></div>
+  <p class="cap soft">Our team's place in the competition. I led propulsion. The finished craft weighed 605&nbsp;g against an 800&nbsp;g limit.</p>
+  <p class="d">One shrouded fan lifts the craft and a second one pushes it. We built it from balsa and cardboard and stayed under the weight limit and the budget.</p>
+  <div class="plinks"><a class="link log" href="projects/hovercraft.html">Read the build log</a><a class="link" href="assets/hovercraft-wrap-up-slides.pdf">Team wrap-up slides (PDF)</a></div>
  </div>
+ <div class="plate is-flat"><i></i><div class="ph">Hovercraft</div>
+  <dl><div><dt>My role</dt><dd>Propulsion lead</dd></div>
+  <div><dt>Weight</dt><dd>605 g, limit 800 g</dd></div>
+  <div><dt>Fans</dt><dd>One for lift, one for thrust, both shrouded</dd></div>
+  <div><dt>Steering</dt><dd>Servo-driven rudder</dd></div>
+  <div><dt>Budget</dt><dd>515.54 of 600 units spent</dd></div></dl></div>
 </section>
 
 <!-- 03 PI SENTINEL -->
 <section class="spread r" id="sentinel-project" aria-labelledby="sentinel-title">
  <div class="obj"><figure class="plotfig mount">
-  <div class="mount-view"><canvas id="mount" tabindex="0" role="img" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="js/mount-data.js" data-still="assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
+  <div class="mount-view"><canvas id="mount" tabindex="0" role="application" aria-describedby="mount-note" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="js/mount-data.js" data-still="assets/photos/camera-mount-3d.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
   <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
-  <figcaption class="small soft">The mount Binayak Silwal and I designed, in 3D from our CAD files. Pull it apart, or drag or use the arrow keys to look around. The servo is meant to turn the orange bracket; here it follows your pointer. Not printed yet.</figcaption>
+  <noscript><img class="mount-still" src="assets/photos/camera-mount-3d.webp" alt="CAD model of the camera mount"></noscript>
+  <figcaption class="small soft" id="mount-note">The mount Binayak Silwal and I designed, in 3D from our CAD files. <span class="mount-how">Pull it apart, or drag or use the arrow keys to look around.</span> The servo is meant to turn the orange bracket<span class="mount-how">; here it follows your pointer</span>. Not printed yet.</figcaption>
  </figure></div>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
-  <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
-  <div class="metric"><span class="hl">±20 px</span></div>
-  <p class="cap soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. How well it does that isn't measured yet.</p>
+  <h3 class="wide" id="sentinel-title">Pi <br>Sentinel</h3>
+  <div class="metric"><span class="hl">29.8 FPS</span></div>
+  <p class="cap soft">Camera speed, not tracking: measured at 640×480 over three 30-second runs. The detection and control code took 1.7 ms per frame on average, with the target out of view.</p>
   <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. It followed the target when I built it in spring 2026, but I didn't record it. When I set it up again in December to measure it, the servo stopped turning the camera. Detection is measured, and tracking is next. A new camera mount is designed in CAD and ready to 3D print.</p>
+  <p class="hold small soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. How well it does that isn't measured yet.</p>
   <div class="plate"><i></i><div class="ph">Vision tracker</div>
    <dl><div><dt>Vision</dt><dd>Raspberry Pi camera, OpenCV</dd></div>
    <div><dt>Finds the target by</dt><dd>Color threshold, largest shape</dd></div>
@@ -287,35 +325,35 @@
  </div>
 </section>
 
-<!-- 04 PID -->
-<section class="spread" id="pid-project" aria-labelledby="pid-title">
- <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response, drawn at its actual speed. Solid: retuned gains. Dashed: baseline gains.</figcaption><button class="bench-btn" type="button" id="race">Run it again</button></figure></div>
+<!-- 04 PID: a short closing band -->
+<section class="band" id="pid-project" aria-labelledby="pid-title">
  <div class="info">
   <span class="tape">MATLAB, fall 2025</span>
   <h3 class="wide" id="pid-title">PID speed control</h3>
   <div class="metric"><span class="hl">0.93 s</span></div>
-  <p class="cap soft">Time to settle within 2% of target speed, down from 1.72 s. Overshoot fell from 44.2% to 38.2%. These are simulation results, not hardware tests.</p>
-  <p class="d">I modeled a DC motor in MATLAB and retuned its PID gains so it reaches and holds its target speed in about half the time.</p>
-  <div class="plate"><i></i><div class="ph">Speed controller</div>
-   <dl><div><dt>Model</dt><dd>DC motor transfer function</dd></div>
-   <div><dt>Baseline gains</dt><dd>Kp 10, Ki 20, Kd 0.5</dd></div>
-   <div><dt>Retuned gains</dt><dd>Kp 30, Ki 50, Kd 1.2</dd></div>
-   <div><dt>Settling (2%)</dt><dd>1.72 s to 0.93 s</dd></div>
-   <div><dt>Overshoot</dt><dd>44.2% to 38.2%</dd></div></dl></div>
+  <p class="cap soft">Time to settle within 2% of target speed, down from 1.72&nbsp;s. Overshoot fell from 44.2% to 38.2%. These are simulation results, not hardware tests.</p>
+  <p class="d">I modeled a DC motor in MATLAB with assumed motor values and raised the PID gains. In simulation it settles in about half the time, but overshoot is still 38.2%.</p>
   <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/MATLAB_PROJECTS/blob/main/PID_Control_of_DC_Motor_Speed.m">MATLAB code on GitHub</a></div>
  </div>
+ <figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 360" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."><g font-family="Archivo" font-size="14" fill="var(--green-soft)"><text x="48" y="340" text-anchor="middle">0.0 s</text><text x="187.20000000000002" y="340" text-anchor="middle">0.5 s</text><text x="326.40000000000003" y="340" text-anchor="middle">1.0 s</text><text x="465.59999999999997" y="340" text-anchor="middle">1.5 s</text><text x="604.8000000000001" y="340" text-anchor="middle">2.0 s</text><text x="744" y="340" text-anchor="middle">2.5 s</text><text x="36" y="317" text-anchor="end">0.0</text><text x="36" y="227" text-anchor="end">0.5</text><text x="36" y="137" text-anchor="end">1.0</text><text x="36" y="47" text-anchor="end">1.5</text></g><line x1="48" y1="312" x2="744" y2="312" stroke="var(--green)" stroke-width="2"></line><line x1="48" y1="24" x2="48" y2="312" stroke="var(--green)" stroke-width="2"></line><line x1="48" y1="132" x2="744" y2="132" stroke="var(--green)" stroke-dasharray="4 6" opacity=".5"></line><g><path d="M48.0 312.0L53.6 301.8L59.1 289.6L64.7 275.7L70.3 260.5L75.8 244.2L81.4 227.3L87.0 210.1L92.5 192.8L98.1 175.8L103.7 159.3L109.2 143.5L114.8 128.7L120.4 114.9L126.0 102.3L131.5 91.0L137.1 81.2L142.7 72.8L148.2 65.9L153.8 60.4L159.4 56.4L164.9 53.8L170.5 52.5L176.1 52.5L181.6 53.6L187.2 55.8L192.8 58.9L198.3 62.8L203.9 67.5L209.5 72.7L215.0 78.4L220.6 84.4L226.2 90.6L231.7 96.9L237.3 103.2L242.9 109.5L248.4 115.5L254.0 121.3L259.6 126.8L265.2 131.9L270.7 136.5L276.3 140.7L281.9 144.4L287.4 147.6L293.0 150.3L298.6 152.4L304.1 154.1L309.7 155.2L315.3 155.9L320.8 156.1L326.4 155.9L332.0 155.3L337.5 154.4L343.1 153.3L348.7 151.8L354.2 150.2L359.8 148.3L365.4 146.4L370.9 144.3L376.5 142.3L382.1 140.2L387.6 138.1L393.2 136.1L398.8 134.2L404.4 132.4L409.9 130.7L415.5 129.1L421.1 127.7L426.6 126.5L432.2 125.4L437.8 124.6L443.3 123.9L448.9 123.3L454.5 123.0L460.0 122.8L465.6 122.7L471.2 122.8L476.7 123.1L482.3 123.4L487.9 123.8L493.4 124.4L499.0 125.0L504.6 125.6L510.1 126.3L515.7 127.1L521.3 127.8L526.8 128.6L532.4 129.3L538.0 130.0L543.6 130.7L549.1 131.4L554.7 132.0L560.3 132.5L565.8 133.0L571.4 133.5L577.0 133.9L582.5 134.2L588.1 134.5L593.7 134.7L599.2 134.8L604.8 134.9L610.4 134.9L615.9 134.9L621.5 134.9L627.1 134.8L632.6 134.6L638.2 134.4L643.8 134.3L649.3 134.0L654.9 133.8L660.5 133.6L666.0 133.3L671.6 133.1L677.2 132.8L682.8 132.6L688.3 132.3L693.9 132.1L699.5 131.9L705.0 131.7L710.6 131.6L716.2 131.4L721.7 131.3L727.3 131.2L732.9 131.1L738.4 131.0L744.0 131.0" fill="none" stroke="var(--green-soft)" stroke-width="2" stroke-dasharray="8 6"></path><path d="M48.0 312.0L53.6 287.5L59.1 258.8L64.7 227.9L70.3 196.7L75.8 166.8L81.4 139.5L87.0 115.8L92.5 96.3L98.1 81.3L103.7 70.9L109.2 65.0L114.8 63.1L120.4 64.8L126.0 69.5L131.5 76.3L137.1 84.8L142.7 94.2L148.2 104.0L153.8 113.5L159.4 122.4L164.9 130.3L170.5 137.0L176.1 142.3L181.6 146.2L187.2 148.7L192.8 149.9L198.3 149.9L203.9 149.0L209.5 147.3L215.0 145.0L220.6 142.3L226.2 139.4L231.7 136.5L237.3 133.8L242.9 131.3L248.4 129.2L254.0 127.4L259.6 126.2L265.2 125.3L270.7 124.8L276.3 124.7L281.9 124.9L287.4 125.4L293.0 126.1L298.6 127.0L304.1 127.9L309.7 128.8L315.3 129.7L320.8 130.6L326.4 131.3L332.0 132.0L337.5 132.5L343.1 132.8L348.7 133.1L354.2 133.2L359.8 133.2L365.4 133.1L370.9 133.0L376.5 132.8L382.1 132.5L387.6 132.3L393.2 132.0L398.8 131.8L404.4 131.6L409.9 131.4L415.5 131.2L421.1 131.1L426.6 131.0L432.2 131.0L437.8 131.0L443.3 131.1L448.9 131.1L454.5 131.2L460.0 131.3L465.6 131.4L471.2 131.5L476.7 131.6L482.3 131.7L487.9 131.7L493.4 131.8L499.0 131.9L504.6 131.9L510.1 131.9L515.7 131.9L521.3 131.9L526.8 131.9L532.4 131.9L538.0 131.9L543.6 131.9L549.1 131.9L554.7 131.9L560.3 131.8L565.8 131.8L571.4 131.8L577.0 131.8L582.5 131.8L588.1 131.8L593.7 131.8L599.2 131.8L604.8 131.8L610.4 131.8L615.9 131.8L621.5 131.9L627.1 131.9L632.6 131.9L638.2 131.9L643.8 131.9L649.3 131.9L654.9 131.9L660.5 131.9L666.0 131.9L671.6 131.9L677.2 131.9L682.8 131.9L688.3 131.9L693.9 131.9L699.5 131.9L705.0 131.9L710.6 131.9L716.2 131.9L721.7 131.9L727.3 131.9L732.9 131.9L738.4 131.9L744.0 131.9" fill="none" stroke="var(--green)" stroke-width="4"></path><line x1="306.912" y1="24" x2="306.912" y2="312" stroke="var(--orange)" stroke-width="2"></line><line x1="526.848" y1="24" x2="526.848" y2="312" stroke="var(--green-soft)" stroke-dasharray="2 4"></line></g><text x="314.912" y="40" font-family="Archivo" font-weight="700" font-size="14" fill="var(--green)">Retuned settles at 0.93 s</text><text x="534.848" y="40" font-family="Archivo" font-size="14" fill="var(--green-soft)">Baseline, 1.72 s</text></svg><figcaption class="small soft">Simulated step response. Solid: retuned gains. Dashed: baseline gains.</figcaption>
+  <button class="bench-btn" type="button" id="race">Play it at actual speed</button></figure>
+ <div class="plate is-flat is-3"><i></i><div class="ph">Speed controller</div>
+  <dl><div><dt>Model</dt><dd>DC motor transfer&nbsp;function</dd></div>
+  <div><dt>Baseline gains</dt><dd>Kp 10, Ki 20, Kd 0.5</dd></div>
+  <div><dt>Retuned gains</dt><dd>Kp 30, Ki 50, Kd 1.2</dd></div></dl></div>
 </section>
 
 <div class="sechead" id="research"><h2 class="wide">Research</h2></div>
 <section class="research">
  <div>
-  <h3 class="wide">Sending touch over unsteady wireless links</h3>
+  <h3>Sending touch over unsteady wireless links</h3>
   <p class="small soft">Kent State SURE, summer 2026. Eight weeks full-time with a faculty advisor.</p>
-  <p>When a wireless link starts to stutter, my proposed method sends fewer, more meaningful touch updates instead of flooding the network. It tracks how unsteady the link is from moment to moment and widens the perceptual deadband to match.</p>
+  <p>When a wireless link starts to stutter, my proposed method sends fewer, more meaningful touch updates instead of flooding the network. It tracks how unsteady the link is from moment to moment and raises the smallest change worth sending (the perceptual deadband) to match.</p>
   <p>I wrote the literature review, formal proposal, methodology, draft test plan and an eight-week implementation roadmap.</p>
   <p class="small soft">Formal title: Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks.</p>
  </div>
  <figure><canvas id="dither" width="300" height="180" role="img" aria-label="Concept drawing: packet jitter with one spike, and the deadband band widening during the spike"></canvas>
+  <noscript><p class="small">This drawing needs JavaScript.</p></noscript>
   <figcaption class="small soft">Concept model of the proposed method. This is a proposal; no experimental data yet.</figcaption></figure>
 </section>
 
@@ -325,13 +363,15 @@
  <div><b>Control modeling</b><span>MATLAB transfer functions, step response, PID tuning</span><span class="ev small"><a class="link" href="#pid-project">PID speed control</a></span></div>
  <div><b>Vision and Linux</b><span>Python, OpenCV, Raspberry Pi, systemd, MQTT, Flask, Git</span><span class="ev small"><a class="link" href="#sentinel-project">Pi Sentinel</a></span></div>
  <div><b>Hardware</b><span>Transistor drive stages, flyback protection, schematics, multimeter debugging</span><span class="ev small"><a class="link" href="#watchdog">Motor watchdog</a></span></div>
- <div><b>CAD and fabrication</b><span>Autodesk Inventor 2025, lathe and mill, stick, MIG and oxyacetylene welding</span><span class="ev small"><a class="link" href="#hovercraft">Hovercraft</a></span></div>
+ <div><b>CAD</b><span>Autodesk Inventor 2025</span><span class="ev small"><a class="link" href="#sentinel-project">Pi Sentinel camera mount</a></span></div>
+ <div><b>Fabrication</b><span>Lathe and mill, stick, MIG and oxyacetylene&nbsp;welding</span><span class="ev small">Materials and Processes lab, spring 2025</span></div>
 </div>
 
 <div class="sechead" id="about"><h2 class="wide">About</h2></div>
 <section class="about">
- <p class="big">A camera that turns a servo to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to one question: what should a machine do when the signal arrives late, or not at all?</p>
- <div><p>I study Mechatronics Engineering at Kent State and graduate in May 2028. I focus on controls and embedded motion control, and I treat networked dashboards as a supervision layer rather than the main job.</p>
+ <p class="big">What should a machine do when the signal arrives late, or not at all?</p>
+ <p>A camera I'm building to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to that one question.</p>
+ <div><p>I study Mechatronics Engineering at Kent State and graduate in May 2028. I focus on controls and embedded motion control. In my motor project the Arduino makes the stop decision, and the web dashboard sends commands and shows status.</p>
  <p class="small soft next">Next semester: PLCs, control systems and electronic devices.</p></div>
 </section>
 </main>
@@ -339,7 +379,7 @@
 <footer class="foot" id="contact">
  <p class="small">Contact</p>
  <a class="mail" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11<wbr>@gmail.com</a>
- <div class="row small"><button class="btn2" type="button" data-copy="norbukhangsampa11@gmail.com" aria-live="polite">Copy email</button><a class="link" href="assets/resume.pdf">Resume (PDF)</a><a class="link" href="https://www.linkedin.com/in/tenzin-norbu-gurung/">LinkedIn</a><a class="link" href="https://github.com/Norbu-Khangsampa">GitHub</a><span>Kent, OH, open to relocation</span></div>
+ <div class="row small"><button class="btn2" type="button" data-copy="norbukhangsampa11@gmail.com">Copy email</button><a class="link" href="assets/resume.pdf">Resume (PDF)</a><a class="link" href="https://www.linkedin.com/in/tenzin-norbu-gurung/">LinkedIn</a><a class="link" href="https://github.com/Norbu-Khangsampa">GitHub</a><span>Kent, OH, open to relocation</span></div>
  <div class="mfd small"><span>Tenzin Norbu Gurung</span><span>Made in Kent, Ohio, 2026</span></div>
 </footer>
 

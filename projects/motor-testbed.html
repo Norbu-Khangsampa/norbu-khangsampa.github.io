@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motor control watchdog, build log: Tenzin Norbu Gurung</title>
-<meta name="description" content="A motor that stops by itself when the network drops. Arduino Uno and Raspberry Pi 5 testbed with a 2000 ms watchdog: the motor stopped at 2002 ms in 19 of 20 trials and stayed locked in all 20.">
+<meta name="description" content="A motor that stops by itself when the network drops. Arduino Uno and Raspberry Pi 5 testbed with a 2000 ms watchdog: motor power was cut at 2002 ms in 19 of 20 trials and stayed locked in all 20.">
 <meta name="color-scheme" content="light">
+<link rel="canonical" href="https://norbu-khangsampa.github.io/projects/motor-testbed.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Motor control watchdog, build log">
@@ -20,6 +21,9 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/project.css">
+<noscript><style>.menu,.mount-view,.mount-ctl,.mount-how,.trk-row,.btn2{display:none!important}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:8px 16px}}</style></noscript>
 </head>
 <body>
 
@@ -29,52 +33,61 @@
 
 <main id="main" class="cs">
 
-<section class="cs-head">
- <span class="tape">Personal build, fall 2026</span>
- <h1 id="watchdog-title" class="wide cs-title">Motor control watchdog</h1>
- <p class="cs-lede">If the network drops, the motor stops by itself and stays stopped until a person resets it.</p>
- <p class="cs-sub">A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and the watchdog lives on the Arduino.</p>
- <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog/blob/main/docs/stop_time_test.md">Stop-time test data</a></div>
-</section>
-
-<figure class="cs-photo">
- <div class="photo-frame">
-  <picture><source srcset="../assets/photos/testbed-system-800.webp 800w, ../assets/photos/testbed-system.webp 1549w" sizes="(max-width:1000px) 100vw, 66vw" type="image/webp"><img src="../assets/photos/testbed-system.png" alt="The testbed from above: Arduino Uno at the top, breadboard below it with the potentiometer and the S8050 drive stage, the DC motor on the left, and the Raspberry Pi 5 on the right, joined to the Uno by a USB cable." width="1549" height="896" fetchpriority="high"></picture>
+<!-- Header: the testbed on the right, title and result on the left.
+     The figure's top and bottom edges meet the two rules, so the cables run off the picture. -->
+<section class="cs-open is-motor">
+ <div class="open-title">
+  <span class="tape">Personal build, fall 2026</span>
+  <h1 id="watchdog-title" class="wide cs-title">Motor<br> control<br> watchdog</h1>
+  <p class="cs-lede">If the network drops while the web is in control, the motor stops by itself and stays stopped until a person resets it.</p>
+ </div>
+ <div class="open-object">
+  <div class="photo-frame">
+  <picture><source srcset="../assets/photos/testbed-system-800.webp 800w, ../assets/photos/testbed-system-1200.webp 1200w, ../assets/photos/testbed-system.webp 1549w" sizes="(max-width:1000px) 100vw, 62vw" type="image/webp"><img src="../assets/photos/testbed-system.png" alt="The testbed from above: Arduino Uno at the top, breadboard below it with the potentiometer and the S8050 drive stage, the DC motor on the left, and the Raspberry Pi 5 on the right, joined to the Uno by a USB cable." width="1549" height="896" fetchpriority="high"></picture>
   <!-- Marker positions are percentages of the 1549 x 896 cutout -->
   <ol class="callouts" aria-hidden="true">
-   <li style="--x: 36.5%; --y: 65.9%"><span>1</span></li>
-   <li class="is-below" style="--x: 31%; --y: 69.3%"><span>2</span></li>
-   <li style="--x: 90.8%; --y: 36.6%"><span>3</span></li>
+   <li style="--x: 37.7%; --y: 37.1%"><span>1</span></li>
+   <li style="--x: 36.5%; --y: 65.9%"><span>2</span></li>
+   <li class="is-below" style="--x: 31%; --y: 69.3%"><span>3</span></li>
+   <li style="--x: 90.8%; --y: 36.6%"><span>4</span></li>
   </ol>
  </div>
- <div class="plate cs-key"><i></i><div class="ph">On the bench</div>
-  <dl><div><dt>1</dt><dd>Potentiometer R2, 10k, wiper on A0</dd></div>
-  <div><dt>2</dt><dd>S8050 stage: R1 330 Ω from D9 into the base of Q1</dd></div>
-  <div><dt>3</dt><dd>Raspberry Pi 5 gateway, USB serial to the Uno</dd></div></dl></div>
-</figure>
+ </div>
+ <div class="open-acts acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog/blob/main/docs/stop_time_test.md">Stop-time test data</a></div>
+ <div class="open-band">
+  <p class="open-sub">A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor and checks the timeout itself; a Raspberry Pi 5 connects it to the web.</p>
+  <div class="open-result"><p class="metric"><span class="hl">2002 ms</span></p>
+   <p>In 20 trials it cut the motor 2002 ms after the last heartbeat (2003 ms once), against a 2000 ms limit.</p></div>
+  <div class="plate cs-key"><i></i><div class="ph">On the bench</div>
+  <dl><div><dt>1</dt><dd>Arduino Uno, runs the watchdog</dd></div>
+  <div><dt>2</dt><dd>Potentiometer R2, 10k, wiper on A0</dd></div>
+  <div><dt>3</dt><dd>S8050 stage: R1 330 Ω from D9 into the base of Q1</dd></div>
+  <div><dt>4</dt><dd>Raspberry Pi 5 gateway, USB serial to the Uno</dd></div></dl></div>
+ </div>
+</section>
 
-<section class="cs-sec" aria-labelledby="problem-title">
+<section class="cs-sec is-short" aria-labelledby="problem-title">
  <h2 class="wide" id="problem-title">Problem</h2>
- <div class="cs-body">
+ <div class="cs-body two-col">
   <p>A motor that takes commands from a web page has a new way to fail: the page, the Pi or the network can die while the motor is still running. I wanted the motor to stop on its own when that happens, and to stay stopped until a person is standing at the bench.</p>
   <p>So the heartbeat timeout and the fault lockout live in the Arduino firmware instead of on the computer side. The part that can fail is not the part responsible for stopping.</p>
  </div>
 </section>
 
 <section class="cs-sec" aria-labelledby="how-title">
- <h2 class="wide" id="how-title">How it works</h2>
- <div class="cs-body">
+ <div class="g-5 cs-body">
+  <h2 class="wide" id="how-title">How it works</h2>
   <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no packet arrives for more than 2000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
  </div>
- <figure class="cs-fig">
-  <video controls preload="none" playsinline muted poster="../assets/demo-30s-poster.jpg" width="1280" height="720">
+ <figure class="g-7 cs-fig">
+  <video controls aria-label="Motor watchdog demo, 30 seconds" preload="none" playsinline muted poster="../assets/demo-30s-poster.webp" width="1280" height="720">
    <source src="../assets/demo-30s.mp4" type="video/mp4">
   </video>
-  <figcaption class="small soft">Demo, 30 s, captioned. Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed. <a class="link" href="../assets/motor-demo.mp4">Full 1:34 demo with narration (MP4)</a></figcaption>
+  <figcaption class="small soft">Demo, 30 s, captioned. Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed. <a class="link" href="../assets/motor-demo.mp4">Full 1:34 demo with narration (MP4, 12 MB)</a></figcaption>
  </figure>
- <figure class="cs-fig">
-  <div class="plot-scroll">
-  <svg class="plot plot-wide plot-flow" viewBox="0 52 960 360" role="img" aria-labelledby="arch-title">
+ <figure class="g-full cs-fig fig-side">
+  <div>
+  <svg class="plot arch-wide" viewBox="0 52 960 360" role="img" aria-labelledby="arch-title">
               <title id="arch-title">Three layers. The dashboard page in the browser polls the Flask app on the Raspberry Pi 5 every 200 ms; each poll publishes a heartbeat packet on motor/cmd through Mosquitto to the serial bridge, which writes it to the Arduino Uno over USB serial at 9600 baud. The Uno firmware runs the MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE and FAULT_LOCKOUT state machine, reads the button on D2 and the knob on A0, and drives the motor through D9 and the S8050. Its watchdog, armed in WEB_OVERRIDE only, sets PWM to 0 and locks out if no packet arrives for more than 2000 ms.</title>
               <defs><marker id="arrow-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
               <rect class="plot-layer" x="16" y="60" width="164" height="352" rx="2"/>
@@ -88,7 +101,7 @@
               <rect class="plot-box" x="260" y="232" width="240" height="64" rx="2"/><text class="plot-label" x="272" y="258">Mosquitto MQTT</text><text class="plot-tick" x="272" y="278">localhost:1883</text>
               <rect class="plot-box" x="260" y="334" width="240" height="64" rx="2"/><text class="plot-label" x="272" y="360">Serial bridge</text><text class="plot-tick" x="272" y="380">serial_bridge.py</text>
               <rect class="plot-box plot-fault" x="620" y="130" width="304" height="64" rx="2"/><text class="plot-label" x="632" y="156">Watchdog, armed in WEB_OVERRIDE only</text><text class="plot-tick" x="632" y="176">&gt; 2000 ms: PWM 0, FAULT_LOCKOUT</text>
-              <rect class="plot-box" x="620" y="232" width="304" height="64" rx="2"/><text class="plot-label" x="632" y="258">firmware/motor_fsm</text><text class="plot-tick" x="632" y="278">4 states, run it in FIG. 04</text>
+              <rect class="plot-box" x="620" y="232" width="304" height="64" rx="2"/><text class="plot-label" x="632" y="258">firmware/motor_fsm</text><text class="plot-tick" x="632" y="278">4 states, try them below</text>
               <rect class="plot-box" x="620" y="334" width="144" height="64" rx="2"/><text class="plot-label" x="632" y="360">Inputs</text><text class="plot-tick" x="632" y="380">SW1 D2, R2 A0</text>
               <rect class="plot-box" x="780" y="334" width="144" height="64" rx="2"/><text class="plot-label" x="792" y="360">Motor drive</text><text class="plot-tick" x="792" y="380">D9, S8050, M1</text>
               <path class="plot-line plot-line-strong" marker-end="url(#arrow-a)" d="M168 162H260"/>
@@ -101,14 +114,109 @@
               <text class="plot-tick" x="214" y="136" text-anchor="middle">every</text><text class="plot-tick" x="214" y="153" text-anchor="middle">200 ms</text>
               <text class="plot-tick" x="390" y="219">&lt;H&gt; heartbeat</text>
               <text class="plot-tick" x="390" y="321">motor/cmd</text>
-              <text class="plot-tick" x="551" y="300" text-anchor="middle" transform="rotate(-90 551 300)">USB serial, 9600 baud</text>
+              <text class="plot-tick" x="548" y="284" text-anchor="middle" transform="rotate(-90 548 284)">USB serial, 9600 baud</text>
               </svg>
+  <svg class="plot arch-narrow" viewBox="0 0 342 816" role="img" aria-labelledby="arch-narrow-title">
+   <title id="arch-narrow-title">Three layers. The dashboard page in the browser polls the Flask app on the Raspberry Pi 5 every 200 ms; each poll publishes a heartbeat packet on motor/cmd through Mosquitto to the serial bridge, which writes it to the Arduino Uno over USB serial at 9600 baud. The Uno firmware runs the MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE and FAULT_LOCKOUT state machine, reads the button on D2 and the knob on A0, and drives the motor through D9 and the S8050. Its watchdog, armed in WEB_OVERRIDE only, sets PWM to 0 and locks out if no packet arrives for more than 2000 ms.</title>
+   <defs><marker id="arrow-an" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+   <rect class="plot-layer" x="1" y="1" width="340" height="108" rx="2"/><text class="plot-label plot-label-strong" x="16" y="26">Browser</text>
+   <rect class="plot-box" x="16" y="40" width="310" height="56" rx="2"/><text class="plot-label" x="28" y="63">Dashboard</text><text class="plot-tick" x="28" y="82">any LAN device</text>
+   <rect class="plot-layer" x="1" y="156" width="340" height="288" rx="2"/><text class="plot-label plot-label-strong" x="76" y="182">Raspberry Pi 5, gateway</text>
+   <rect class="plot-box" x="16" y="196" width="310" height="56" rx="2"/><text class="plot-label" x="28" y="219">Flask app</text><text class="plot-tick" x="28" y="238">mqtt_dashboard.py :5000</text>
+   <rect class="plot-box" x="16" y="284" width="310" height="56" rx="2"/><text class="plot-label" x="28" y="307">Mosquitto MQTT</text><text class="plot-tick" x="28" y="326">localhost:1883</text>
+   <rect class="plot-box" x="16" y="372" width="310" height="56" rx="2"/><text class="plot-label" x="28" y="395">Serial bridge</text><text class="plot-tick" x="28" y="414">serial_bridge.py</text>
+   <rect class="plot-layer" x="1" y="492" width="340" height="323" rx="2"/><text class="plot-label plot-label-strong" x="76" y="518">Arduino Uno R3, edge</text>
+   <rect class="plot-box plot-fault" x="60" y="532" width="266" height="76" rx="2"/><text class="plot-label" x="72" y="554">Watchdog, armed in</text><text class="plot-label" x="72" y="572">WEB_OVERRIDE only</text><text class="plot-tick" x="72" y="594">&gt; 2000 ms: PWM 0, FAULT_LOCKOUT</text>
+   <rect class="plot-box" x="60" y="640" width="266" height="56" rx="2"/><text class="plot-label" x="72" y="663">firmware/motor_fsm</text><text class="plot-tick" x="72" y="682">4 states, try them below</text>
+   <rect class="plot-box" x="16" y="744" width="147" height="56" rx="2"/><text class="plot-label" x="28" y="767">Inputs</text><text class="plot-tick" x="28" y="786">SW1 D2, R2 A0</text>
+   <rect class="plot-box" x="179" y="744" width="147" height="56" rx="2"/><text class="plot-label" x="191" y="767">Motor drive</text><text class="plot-tick" x="191" y="786">D9, S8050, M1</text>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M60 96V196"/>
+   <text class="plot-tick" x="70" y="138">every 200 ms</text>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M60 252V284"/>
+   <text class="plot-tick" x="70" y="273">&lt;H&gt; heartbeat</text>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M60 340V372"/>
+   <text class="plot-tick" x="70" y="361">motor/cmd</text>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M36 428V668H60"/>
+   <text class="plot-tick" x="46" y="473">USB serial, 9600 baud</text>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M110 744V696"/>
+   <path class="plot-line plot-line-strong" marker-end="url(#arrow-an)" d="M252 696V744"/>
+   <path class="plot-guide" d="M193 608V640"/>
+   </svg>
   </div>
   <figcaption class="small soft">Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</figcaption>
  </figure>
+</section>
 
- <h3 class="cs-h3" id="bench-title">Try the watchdog</h3>
- <div class="cs-body">
+<section class="cs-sec" aria-labelledby="test-title">
+ <h2 class="wide" id="test-title">Test procedure and results</h2>
+ <div class="g-5 cs-body">
+  <p>A script on the Pi put the Uno in web control at PWM 150, sent a heartbeat every 200&nbsp;ms for 3 seconds, then stopped. The firmware timed the gap on the Uno itself. It reports the milliseconds from the last packet to PWM&nbsp;0 on every trip, and I logged each one to CSV. Then the script sent a restart command and checked for 1 second that the Uno stayed locked, and I pressed the D2 button to reset it.</p>
+ </div>
+ <figure class="g-7 cs-fig">
+  <svg class="plot trials-wide" viewBox="0 0 640 260" role="img" aria-labelledby="trials-title">
+              <title id="trials-title">Stop time in 20 trials: 2002 ms in 19 trials and 2003 ms in trial 1, against the 2000 ms timeout. The lockout held in all 20.</title>
+              <path class="plot-grid" d="M64 177H620"/>
+              <text class="plot-tick" x="54" y="181" text-anchor="end">2000</text>
+              <path class="plot-grid" d="M64 120H620"/>
+              <text class="plot-tick" x="54" y="124" text-anchor="end">2002</text>
+              <path class="plot-grid" d="M64 63H620"/>
+              <text class="plot-tick" x="54" y="67" text-anchor="end">2004</text>
+              <path class="plot-limit" d="M64 177H620"/>
+              <text class="plot-tick" x="620" y="193" text-anchor="end">2000 ms timeout</text>
+              <circle class="plot-dot plot-dot-odd" cx="77.9" cy="91" r="4.5"><title>Trial 1: 2003 ms</title></circle>
+              <circle class="plot-dot" cx="105.7" cy="120" r="4.5"><title>Trial 2: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="133.5" cy="120" r="4.5"><title>Trial 3: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="161.3" cy="120" r="4.5"><title>Trial 4: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="189.1" cy="120" r="4.5"><title>Trial 5: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="216.9" cy="120" r="4.5"><title>Trial 6: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="244.7" cy="120" r="4.5"><title>Trial 7: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="272.5" cy="120" r="4.5"><title>Trial 8: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="300.3" cy="120" r="4.5"><title>Trial 9: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="328.1" cy="120" r="4.5"><title>Trial 10: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="355.9" cy="120" r="4.5"><title>Trial 11: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="383.7" cy="120" r="4.5"><title>Trial 12: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="411.5" cy="120" r="4.5"><title>Trial 13: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="439.3" cy="120" r="4.5"><title>Trial 14: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="467.1" cy="120" r="4.5"><title>Trial 15: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="494.9" cy="120" r="4.5"><title>Trial 16: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="522.7" cy="120" r="4.5"><title>Trial 17: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="550.5" cy="120" r="4.5"><title>Trial 18: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="578.3" cy="120" r="4.5"><title>Trial 19: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="606.1" cy="120" r="4.5"><title>Trial 20: 2002 ms</title></circle>
+              <text class="plot-tick" x="88" y="83">2003 ms, trial 1</text>
+              <path class="plot-axis" d="M64 206H620"/>
+              <text class="plot-tick" x="77.9" y="226" text-anchor="middle">1</text>
+              <text class="plot-tick" x="189.1" y="226" text-anchor="middle">5</text>
+              <text class="plot-tick" x="328.1" y="226" text-anchor="middle">10</text>
+              <text class="plot-tick" x="467.1" y="226" text-anchor="middle">15</text>
+              <text class="plot-tick" x="606.1" y="226" text-anchor="middle">20</text>
+              <text class="plot-tick" x="620" y="250" text-anchor="end">trial</text>
+              <text class="plot-tick" x="54" y="20" text-anchor="end">ms</text>
+            </svg>
+  <svg class="plot trials-narrow" viewBox="0 0 342 268" role="img" aria-labelledby="trials-narrow-title">
+   <title id="trials-narrow-title">Stop time in 20 trials: 2002 ms in 19 trials and 2003 ms in trial 1, against the 2000 ms timeout. The lockout held in all 20.</title>
+   <path class="plot-grid" d="M48 56H338M48 120H338"/>
+   <path class="plot-limit" d="M48 184H338"/>
+   <text class="plot-tick" x="38" y="24" text-anchor="end">ms</text>
+   <text class="plot-tick" x="38" y="61" text-anchor="end">2004</text><text class="plot-tick" x="38" y="125" text-anchor="end">2002</text><text class="plot-tick" x="38" y="189" text-anchor="end">2000</text>
+   <circle class="plot-dot plot-dot-odd" cx="60" cy="88" r="4.5"><title>Trial 1: 2003 ms</title></circle><circle class="plot-dot" cx="74" cy="120" r="4.5"><title>Trial 2: 2002 ms</title></circle><circle class="plot-dot" cx="88" cy="120" r="4.5"><title>Trial 3: 2002 ms</title></circle><circle class="plot-dot" cx="102" cy="120" r="4.5"><title>Trial 4: 2002 ms</title></circle><circle class="plot-dot" cx="116" cy="120" r="4.5"><title>Trial 5: 2002 ms</title></circle><circle class="plot-dot" cx="130" cy="120" r="4.5"><title>Trial 6: 2002 ms</title></circle><circle class="plot-dot" cx="144" cy="120" r="4.5"><title>Trial 7: 2002 ms</title></circle><circle class="plot-dot" cx="158" cy="120" r="4.5"><title>Trial 8: 2002 ms</title></circle><circle class="plot-dot" cx="172" cy="120" r="4.5"><title>Trial 9: 2002 ms</title></circle><circle class="plot-dot" cx="186" cy="120" r="4.5"><title>Trial 10: 2002 ms</title></circle><circle class="plot-dot" cx="200" cy="120" r="4.5"><title>Trial 11: 2002 ms</title></circle><circle class="plot-dot" cx="214" cy="120" r="4.5"><title>Trial 12: 2002 ms</title></circle><circle class="plot-dot" cx="228" cy="120" r="4.5"><title>Trial 13: 2002 ms</title></circle><circle class="plot-dot" cx="242" cy="120" r="4.5"><title>Trial 14: 2002 ms</title></circle><circle class="plot-dot" cx="256" cy="120" r="4.5"><title>Trial 15: 2002 ms</title></circle><circle class="plot-dot" cx="270" cy="120" r="4.5"><title>Trial 16: 2002 ms</title></circle><circle class="plot-dot" cx="284" cy="120" r="4.5"><title>Trial 17: 2002 ms</title></circle><circle class="plot-dot" cx="298" cy="120" r="4.5"><title>Trial 18: 2002 ms</title></circle><circle class="plot-dot" cx="312" cy="120" r="4.5"><title>Trial 19: 2002 ms</title></circle><circle class="plot-dot" cx="326" cy="120" r="4.5"><title>Trial 20: 2002 ms</title></circle>
+   <text class="plot-tick" x="72" y="84">2003 ms, trial 1</text>
+   <text class="plot-tick" x="338" y="204" text-anchor="end">2000 ms timeout</text>
+   <path class="plot-axis" d="M48 216H338"/>
+   <text class="plot-tick" x="60" y="238" text-anchor="middle">1</text><text class="plot-tick" x="116" y="238" text-anchor="middle">5</text><text class="plot-tick" x="186" y="238" text-anchor="middle">10</text><text class="plot-tick" x="256" y="238" text-anchor="middle">15</text><text class="plot-tick" x="326" y="238" text-anchor="middle">20</text>
+   <text class="plot-tick" x="338" y="260" text-anchor="end">trial</text>
+  </svg>
+  <figcaption class="small soft">Measured. Milliseconds from the last packet to PWM&nbsp;=&nbsp;0, reported by the firmware on each trip and logged to CSV. The dashed line is the 2000 ms timeout.</figcaption>
+ </figure>
+ <div class="g-full results">
+  <p><b class="result-n">2002 ms</b> From the last packet to PWM 0 in 19 of 20 trials; trial 1 took 2003 ms. The motor then coasts for a moment, which I haven't measured.</p>
+  <p>The lockout held in 20 of 20. It is a timeout for a lost connection, not a safety system.</p>
+ </div>
+</section>
+
+<section class="cs-sec" aria-labelledby="bench-title">
+ <h2 class="wide" id="bench-title">Try the watchdog</h2>
+ <div class="g-full cs-body two-col">
   <p>This panel runs the firmware's four states with the same rules. The web slider sends a command and the page sends a heartbeat every 200&nbsp;ms. Cut the Wi-Fi link, and after more than 2000&nbsp;ms with no packet the motor stops and the simulator locks out. The web slider stays locked until you press the reset button on D2.</p>
   <p>Turn the knob more than 75 counts and it takes control back from the web, the same noise guard as on the Uno. The arc around the knob shows how far you can turn before that happens.</p>
  </div>
@@ -126,7 +234,7 @@
                 <dl class="bench-read mono">
                   <div><dt>State</dt><dd><span class="bench-state" data-out="state">WEB_OVERRIDE</span></dd></div>
                   <div><dt>PWM on D9</dt><dd data-out="pwm">150</dd></div>
-                  <div><dt data-out="timer-label">Since last packet</dt><dd data-out="since">0000 ms</dd></div>
+                  <div><dt data-out="timer-label">Since last packet</dt><dd data-out="since">under 200 ms</dd></div>
                   <div><dt>Heartbeat</dt><dd class="hb-row"><span class="hb-led" data-out="led"></span><svg class="pulse" viewBox="0 0 160 30" aria-hidden="true" focusable="false"><path class="pulse-trace" data-out="trace" d="M0 22H160"/><path class="pulse-trip" data-out="trip" d=""/></svg><span data-out="hb">200 ms</span></dd></div>
                   <div><dt>Rotor (open-loop visual)</dt><dd data-out="rpm">0 RPM</dd></div>
                   <div><dt>Watchdog</dt><dd data-out="dog">armed</dd></div>
@@ -204,108 +312,55 @@
                 <div class="bench-buttons">
                   <button class="bench-switch" type="button" role="switch" aria-checked="false" aria-keyshortcuts="C" data-in="cut"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>Cut Wi-Fi link</button>
                   <button class="bench-btn" type="button" aria-keyshortcuts="R" data-in="d2">Reset button (D2)</button>
+                  <button class="bench-btn" type="button" data-in="pause">Pause</button>
                 </div>
                 <p class="bench-keys mono">Keys, with a control focused: <kbd>C</kbd> cut or restore link, <kbd>R</kbd> press D2</p>
               </div>
               <p class="bench-log small" role="status" data-out="log">Web override at PWM 150. Heartbeat every 200 ms.</p>
             </div>
-            
+
   <noscript><p class="bench-nojs">The simulator needs JavaScript. The demo video above shows the same lockout on the testbed.</p></noscript>
   <figcaption class="small soft">Simulated in your browser. PWM and timing follow the firmware; the rotor is an open-loop visual, since the testbed has no encoder.</figcaption>
  </figure>
+</section>
 
- <h3 class="cs-h3">State machine</h3>
- <div class="cs-body"><p>Firmware in C with switch/case over four states. Any complete packet from the Pi counts as a heartbeat; the timeout is only checked in <code>WEB_OVERRIDE</code>.</p></div>
- <div class="table-wrap">
-  <table class="ttable">
-              <thead>
-                <tr><th scope="col">Current state</th><th scope="col">Event or guard</th><th scope="col">Action</th><th scope="col">Next state</th></tr>
+<section class="cs-sec" aria-labelledby="states-title">
+ <h2 class="wide" id="states-title">State machine</h2>
+ <div class="g-7 cs-body"><p>Firmware in C with switch/case over four states. Any complete packet from the Pi counts as a heartbeat; the timeout is only checked in <code>WEB_OVERRIDE</code>.</p></div>
+ <div class="g-full table-wrap">
+  <table role="table" class="ttable is-stacked states">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="col">Current state</th><th role="columnheader" scope="col">Event or guard</th><th role="columnheader" scope="col">Action</th><th role="columnheader" scope="col">Next state</th></tr>
               </thead>
-              <tbody>
-                <tr><td>Power-on or reset</td><td>None</td><td>Knob read, stored speed set from it, PWM 0</td><td class="mono">MANUAL_OFF</td></tr>
-                <tr><td class="mono">MANUAL_OFF</td><td>Button on D2 pressed (30 ms debounce)</td><td>Motor runs at the stored speed until the knob moves more than 12 counts</td><td class="mono">MANUAL_ON</td></tr>
-                <tr><td class="mono">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td>Packet <code>&lt;1,speed&gt;</code></td><td>Speed clamped to 0–255, knob baseline saved</td><td class="mono">WEB_OVERRIDE</td></tr>
-                <tr><td class="mono">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td>Packet <code>&lt;1&gt;</code></td><td>Stored speed kept, knob baseline saved</td><td class="mono">WEB_OVERRIDE</td></tr>
-                <tr><td class="mono">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td>Packet <code>&lt;0&gt;</code></td><td>PWM 0</td><td class="mono">MANUAL_OFF</td></tr>
-                <tr><td>Any state</td><td>Packet <code>&lt;H&gt;</code>, or any other complete <code>&lt;…&gt;</code> packet</td><td>Watchdog timer reset, nothing else</td><td>No change</td></tr>
-                <tr><td class="mono">MANUAL_ON</td><td>Knob moved more than 12 counts</td><td>Speed follows the knob</td><td class="mono">MANUAL_ON</td></tr>
-                <tr><td class="mono">MANUAL_ON</td><td>Button pressed</td><td>PWM 0</td><td class="mono">MANUAL_OFF</td></tr>
-                <tr class="is-fault"><td class="mono">WEB_OVERRIDE</td><td>No complete packet for more than 2000 ms (checked first)</td><td>PWM 0 on the next loop pass, <code>#STOP,&lt;ms&gt;</code> sent once</td><td class="mono">FAULT_LOCKOUT</td></tr>
-                <tr><td class="mono">WEB_OVERRIDE</td><td>Button pressed</td><td>PWM 0</td><td class="mono">MANUAL_OFF</td></tr>
-                <tr><td class="mono">WEB_OVERRIDE</td><td>Knob moved more than 75 counts</td><td>Knob baseline moved; the web speed stays until the knob moves 12 more counts</td><td class="mono">MANUAL_ON</td></tr>
-                <tr><td class="mono">FAULT_LOCKOUT</td><td>Any packet</td><td>Command ignored</td><td class="mono">FAULT_LOCKOUT</td></tr>
-                <tr><td class="mono">FAULT_LOCKOUT</td><td>Button pressed</td><td>PWM stays 0</td><td class="mono">MANUAL_OFF</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" data-label="Current state">Power-on or reset</td><td role="cell" data-label="Event or guard">None</td><td role="cell" data-label="Action">Knob read, stored speed set from it, PWM 0</td><td role="cell" class="mono" data-label="Next state">MANUAL_OFF</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_OFF</td><td role="cell" data-label="Event or guard">Button on D2 pressed (30 ms debounce)</td><td role="cell" data-label="Action">Motor runs at the stored speed until the knob moves more than 12 counts</td><td role="cell" class="mono" data-label="Next state">MANUAL_ON</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">Packet <code>&lt;1,speed&gt;</code></td><td role="cell" data-label="Action">Speed clamped to 0–255, knob baseline saved</td><td role="cell" class="mono" data-label="Next state">WEB_OVERRIDE</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">Packet <code>&lt;1&gt;</code></td><td role="cell" data-label="Action">Stored speed kept, knob baseline saved</td><td role="cell" class="mono" data-label="Next state">WEB_OVERRIDE</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">Packet <code>&lt;0&gt;</code></td><td role="cell" data-label="Action">PWM 0</td><td role="cell" class="mono" data-label="Next state">MANUAL_OFF</td></tr>
+                <tr role="row"><td role="cell" data-label="Current state">Any state</td><td role="cell" data-label="Event or guard">Packet <code>&lt;H&gt;</code>, or any other complete <code>&lt;…&gt;</code> packet</td><td role="cell" data-label="Action">Watchdog timer reset, nothing else</td><td role="cell" data-label="Next state">No change</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_ON</td><td role="cell" data-label="Event or guard">Knob moved more than 12 counts</td><td role="cell" data-label="Action">Speed follows the knob</td><td role="cell" class="mono" data-label="Next state">MANUAL_ON</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">MANUAL_ON</td><td role="cell" data-label="Event or guard">Button pressed</td><td role="cell" data-label="Action">PWM 0</td><td role="cell" class="mono" data-label="Next state">MANUAL_OFF</td></tr>
+                <tr role="row" class="is-fault"><td role="cell" class="mono" data-label="Current state">WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">No complete packet for more than 2000 ms (checked first)</td><td role="cell" data-label="Action">PWM 0 on the next loop pass, <code>#STOP,&lt;ms&gt;</code> sent once</td><td role="cell" class="mono" data-label="Next state">FAULT_LOCKOUT</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">Button pressed</td><td role="cell" data-label="Action">PWM 0</td><td role="cell" class="mono" data-label="Next state">MANUAL_OFF</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">WEB_OVERRIDE</td><td role="cell" data-label="Event or guard">Knob moved more than 75 counts</td><td role="cell" data-label="Action">Knob baseline moved; the web speed stays until the knob moves 12 more counts</td><td role="cell" class="mono" data-label="Next state">MANUAL_ON</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">FAULT_LOCKOUT</td><td role="cell" data-label="Event or guard">Any packet</td><td role="cell" data-label="Action">Command ignored</td><td role="cell" class="mono" data-label="Next state">FAULT_LOCKOUT</td></tr>
+                <tr role="row"><td role="cell" class="mono" data-label="Current state">FAULT_LOCKOUT</td><td role="cell" data-label="Event or guard">Button pressed</td><td role="cell" data-label="Action">PWM stays 0</td><td role="cell" class="mono" data-label="Next state">MANUAL_OFF</td></tr>
               </tbody>
             </table>
  </div>
-
- <h3 class="cs-h3">Wire protocol</h3>
- <div class="plate cs-plate"><i></i><div class="ph">Serial link, 9600 baud</div>
+ <div class="g-5 cs-body"><h3 class="cs-h3">Wire protocol</h3>
+  <p>Packets are framed by <code>&lt;</code> and <code>&gt;</code>. A new <code>&lt;</code> restarts the buffer, so a half-received packet is dropped rather than parsed. The receive buffer holds 15 characters and extra characters are discarded, and the speed field is clamped to 0–255 before it reaches the PWM pin.</p></div>
+ <div class="plate g-7"><i></i><div class="ph">Serial link, 9600 baud</div>
   <dl><div><dt>Pi to Uno</dt><dd>&lt;1,speed&gt; web override, &lt;1&gt; on, &lt;0&gt; off, &lt;H&gt; heartbeat</dd></div>
   <div><dt>Uno to Pi</dt><dd>&lt;state,speed,pot&gt; every 200 ms, state 0 to 3</dd></div>
   <div><dt>On a trip</dt><dd>#STOP,&lt;ms&gt; once, outside the &lt; &gt; framing so the bridge ignores it</dd></div></dl></div>
- <div class="cs-body"><p>Packets are framed by <code>&lt;</code> and <code>&gt;</code>. A new <code>&lt;</code> restarts the buffer, so a half-received packet is dropped rather than parsed. The receive buffer holds 15 characters and extra characters are discarded, and the speed field is clamped to 0–255 before it reaches the PWM pin.</p></div>
-</section>
-
-<section class="cs-sec" aria-labelledby="test-title">
- <h2 class="wide" id="test-title">Test procedure and results</h2>
- <div class="cs-body">
-  <p>With the web slider in control, I stopped the heartbeat with a script and let the firmware time the gap on the Uno itself. It reports the milliseconds from the last packet to PWM&nbsp;0 on every trip, and I logged each one to CSV. Then I checked that the web slider stayed locked until the D2 button was pressed.</p>
- </div>
- <div class="metric"><span class="hl">2002 ms</span></div>
- <p class="cap soft">From the last packet to motor stop in 19 of 20 trials; trial 1 stopped at 2003 ms. The lockout held in 20 of 20. It is a timeout for a lost connection, not a safety system.</p>
- <figure class="cs-fig">
-  <div class="plot-scroll">
-  <svg class="plot plot-trials" viewBox="0 0 640 260" role="img" aria-labelledby="trials-title">
-              <title id="trials-title">Stop time in 20 trials: 2002 ms in 19 trials and 2003 ms in trial 1, against the 2000 ms timeout. The lockout held in all 20.</title>
-              <path class="plot-grid" d="M64 177H620"/>
-              <text class="plot-tick" x="54" y="181" text-anchor="end">2000</text>
-              <path class="plot-grid" d="M64 120H620"/>
-              <text class="plot-tick" x="54" y="124" text-anchor="end">2002</text>
-              <path class="plot-grid" d="M64 63H620"/>
-              <text class="plot-tick" x="54" y="67" text-anchor="end">2004</text>
-              <path class="plot-limit" d="M64 177H620"/>
-              <text class="plot-tick" x="620" y="193" text-anchor="end">2000 ms timeout</text>
-              <circle class="plot-dot plot-dot-odd" cx="77.9" cy="91" r="4.5"><title>Trial 1: 2003 ms</title></circle>
-              <circle class="plot-dot" cx="105.7" cy="120" r="4.5"><title>Trial 2: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="133.5" cy="120" r="4.5"><title>Trial 3: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="161.3" cy="120" r="4.5"><title>Trial 4: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="189.1" cy="120" r="4.5"><title>Trial 5: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="216.9" cy="120" r="4.5"><title>Trial 6: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="244.7" cy="120" r="4.5"><title>Trial 7: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="272.5" cy="120" r="4.5"><title>Trial 8: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="300.3" cy="120" r="4.5"><title>Trial 9: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="328.1" cy="120" r="4.5"><title>Trial 10: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="355.9" cy="120" r="4.5"><title>Trial 11: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="383.7" cy="120" r="4.5"><title>Trial 12: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="411.5" cy="120" r="4.5"><title>Trial 13: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="439.3" cy="120" r="4.5"><title>Trial 14: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="467.1" cy="120" r="4.5"><title>Trial 15: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="494.9" cy="120" r="4.5"><title>Trial 16: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="522.7" cy="120" r="4.5"><title>Trial 17: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="550.5" cy="120" r="4.5"><title>Trial 18: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="578.3" cy="120" r="4.5"><title>Trial 19: 2002 ms</title></circle>
-              <circle class="plot-dot" cx="606.1" cy="120" r="4.5"><title>Trial 20: 2002 ms</title></circle>
-              <text class="plot-tick" x="88" y="83">2003 ms, trial 1</text>
-              <path class="plot-axis" d="M64 206H620"/>
-              <text class="plot-tick" x="77.9" y="226" text-anchor="middle">1</text>
-              <text class="plot-tick" x="189.1" y="226" text-anchor="middle">5</text>
-              <text class="plot-tick" x="328.1" y="226" text-anchor="middle">10</text>
-              <text class="plot-tick" x="467.1" y="226" text-anchor="middle">15</text>
-              <text class="plot-tick" x="606.1" y="226" text-anchor="middle">20</text>
-              <text class="plot-tick" x="620" y="250" text-anchor="end">trial</text>
-              <text class="plot-tick" x="54" y="20" text-anchor="end">ms</text>
-            </svg>
-  </div>
-  <figcaption class="small soft">Measured. Milliseconds from the last packet to PWM&nbsp;=&nbsp;0, reported by the firmware on each trip and logged to CSV. The dashed line is the 2000 ms timeout.</figcaption>
- </figure>
 </section>
 
 <section class="cs-sec" aria-labelledby="hardware-title">
  <h2 class="wide" id="hardware-title">Hardware</h2>
- <figure class="cs-fig">
-  <div class="plot-scroll">
-  <svg class="plot plot-wide" viewBox="0 0 750 455" role="img" aria-labelledby="sch-title">
+ <figure class="g-7 cs-fig">
+  <svg class="plot sch-wide" viewBox="0 0 750 455" role="img" aria-labelledby="sch-title">
               <title id="sch-title">Wiring schematic, Rev A. Arduino Uno R3 U1: D9 PWM through R1, 330 ohm, to the base of Q1, an S8050 NPN, emitter to ground. The DC motor M1 sits between +5V and the collector, with a 1N4007 flyback diode D1 across it. R2, a 10k potentiometer between +5V and ground, feeds A0. Push button SW1 from D2 to ground. C1, 10 microfarad, from +5V to ground. J1 USB to the Pi 5.</title>
               <rect class="sch-part" x="136.8" y="123.6" width="100.8" height="264"/>
               <text class="sch-text" x="187.2" y="138" text-anchor="middle">5V</text>
@@ -374,9 +429,8 @@
               <path class="sch-wire" d="M356 240L361 242.6L351 247.8L361 253L351 258.2L361 263.4L351 268.6L356 271.2"/>
               <path class="sch-wire" d="M356 271.2L356 316.8"/>
               <path class="sch-wire" d="M347 316.8H365M350 320.8H362M353 324.8H359"/>
-              <path class="sch-wire sch-signal" d="M237.6 256L347.2 256"/>
-              <path class="sch-wire sch-signal" d="M380 256L366.4 256"/>
-              <path class="sch-dot sch-signal-fill" d="M366.4 256l7 -3.5v7z"/>
+              <path class="sch-wire sch-signal" d="M237.6 256L342 256"/>
+              <path class="sch-dot sch-signal-fill" d="M349 256l-9 -4.5v9z"/>
               <text class="sch-text" x="391.2" y="246">10k</text>
               <text class="sch-text" x="391.2" y="272">R2</text>
               <path class="sch-wire sch-signal" d="M237.6 337.2L290.8 337.2L290.8 361.2"/>
@@ -387,10 +441,75 @@
               <path class="sch-wire" d="M300 362L300 391.2L300 376.4L306.4 376.4"/>
               <text class="sch-text" x="314.4" y="380.4">SW1</text>
               </svg>
-  </div>
+  <svg class="plot sch-narrow" viewBox="0 0 342 640" role="img" aria-labelledby="sch-narrow-title">
+   <title id="sch-narrow-title">Wiring schematic, Rev A. Arduino Uno R3 U1: D9 PWM through R1, 330 ohm, to the base of Q1, an S8050 NPN, emitter to ground. The DC motor M1 sits between +5V and the collector, with a 1N4007 flyback diode D1 across it. R2, a 10k potentiometer between +5V and ground, feeds A0. Push button SW1 from D2 to ground. C1, 10 microfarad, from +5V to ground. J1 USB to the Pi 5.</title>
+   <rect class="sch-part" x="60" y="190" width="84" height="370"/>
+   <path class="sch-wire" d="M95 140H109"/><text class="sch-text" x="102" y="132" text-anchor="middle">+5V</text>
+   <path class="sch-wire" d="M102 140V190"/>
+   <text class="sch-text" x="102" y="208" text-anchor="middle">5V</text>
+   <text class="sch-text" x="102" y="552" text-anchor="middle">GND</text>
+   <path class="sch-wire" d="M102 560V600"/>
+   <path class="sch-wire" d="M93 600H111M96 604H108M99 608H105"/>
+   <text class="sch-text" x="70" y="290">U1</text>
+   <text class="sch-text" x="70" y="306">Arduino</text>
+   <text class="sch-text" x="70" y="322">Uno R3</text>
+   <text class="sch-text" x="140" y="235" text-anchor="end">D9</text>
+   <text class="sch-text" x="140" y="395" text-anchor="end">A0</text>
+   <text class="sch-text" x="140" y="505" text-anchor="end">D2</text>
+   <text class="sch-text" x="64" y="505">USB</text>
+   <path class="sch-wire" d="M4 500H60"/>
+   <text class="sch-text" x="4" y="488">J1 USB</text>
+   <text class="sch-text" x="4" y="520">to Pi 5</text>
+   <path class="sch-wire sch-signal" d="M144 230H170l3 -5l5 10l5 -10l5 10l5 -10l5 10l3 -5H234"/>
+   <text class="sch-text" x="149" y="222">PWM</text>
+   <text class="sch-text" x="176" y="254">R1</text>
+   <text class="sch-text" x="196" y="254">330</text>
+   <circle class="sch-part" cx="240" cy="230" r="17"/>
+   <path class="sch-wire" d="M234 218V242"/>
+   <path class="sch-wire" d="M234 225L246 212V172"/>
+   <path class="sch-wire" d="M234 235L246 248V278"/>
+   <path class="sch-dot" d="M246 247l-8 -2l5 -6z"/>
+   <path class="sch-wire" d="M237 278H255M240 282H252M243 286H249"/>
+   <text class="sch-text" x="222" y="212" text-anchor="end">B</text>
+   <text class="sch-text" x="254" y="206">C</text>
+   <text class="sch-text" x="254" y="262">E</text>
+   <text class="sch-text" x="264" y="228">Q1</text>
+   <text class="sch-text" x="264" y="244">S8050</text>
+   <path class="sch-wire" d="M239 28H253"/><text class="sch-text" x="246" y="20" text-anchor="middle">+5V</text>
+   <path class="sch-wire" d="M246 28V88"/>
+   <circle class="sch-dot" cx="246" cy="60" r="2.5"/>
+   <rect class="sch-part" x="239" y="88" width="14" height="7"/><circle class="sch-part" cx="246" cy="111" r="16"/><rect class="sch-part" x="239" y="127" width="14" height="7"/>
+   <text class="sch-text" x="246" y="116" text-anchor="middle">M</text>
+   <path class="sch-wire" d="M246 134V172"/>
+   <circle class="sch-dot" cx="246" cy="160" r="2.5"/>
+   <text class="sch-text" x="222" y="108" text-anchor="end">DC motor</text>
+   <text class="sch-text" x="222" y="124" text-anchor="end">M1</text>
+   <path class="sch-wire" d="M246 60H290V104M284 104H296M290 104L284 116H296ZM290 116V160H246"/>
+   <text class="sch-text" x="302" y="106">D1</text>
+   <text class="sch-text" x="290" y="50" text-anchor="middle">1N4007</text>
+   <path class="sch-wire" d="M201 340H215"/><text class="sch-text" x="208" y="332" text-anchor="middle">+5V</text>
+   <path class="sch-wire" d="M208 340V379l5 3l-10 5l10 5l-10 5l10 5l-10 5l5 3V440"/>
+   <path class="sch-wire" d="M199 440H217M202 444H214M205 448H211"/>
+   <path class="sch-wire sch-signal" d="M144 390H194"/>
+   <path class="sch-dot sch-signal-fill" d="M202 390l-9 -4.5v9z"/>
+   <text class="sch-text" x="222" y="386">10k</text>
+   <text class="sch-text" x="222" y="402">R2</text>
+   <path class="sch-wire sch-signal" d="M144 500H190V524"/>
+   <circle class="sch-part" cx="190" cy="528" r="3.6"/><circle class="sch-part" cx="190" cy="552" r="3.6"/>
+   <path class="sch-wire" d="M190 556V600"/>
+   <path class="sch-wire" d="M181 600H199M184 604H196M187 608H193"/>
+   <path class="sch-wire" d="M200 526V554M200 540H207"/>
+   <text class="sch-text" x="214" y="545">SW1</text>
+   <path class="sch-wire" d="M283 480H297"/><text class="sch-text" x="290" y="472" text-anchor="middle">+5V</text>
+   <path class="sch-wire" d="M290 480V530M281 530H299M281 536H299M290 536V600"/>
+   <path class="sch-wire" d="M281 600H299M284 604H296M287 608H293"/>
+   <text class="sch-text" x="270" y="528">+</text>
+   <text class="sch-text" x="304" y="528">C1</text>
+   <text class="sch-text" x="304" y="546">10 µF</text>
+   </svg>
   <figcaption class="small soft">Wiring schematic, Rev A.</figcaption>
  </figure>
- <div class="plate cs-plate"><i></i><div class="ph">Parts</div>
+ <div class="plate g-5"><i></i><div class="ph">Parts</div>
   <dl><div><dt>Controller</dt><dd>Elegoo Uno R3</dd></div>
   <div><dt>Gateway</dt><dd>Raspberry Pi 5</dd></div>
   <div><dt>Drive</dt><dd>S8050 NPN, 330 Ω base resistor: 13 mA, under the 20 mA pin limit</dd></div>
@@ -401,7 +520,7 @@
 
 <section class="cs-sec" aria-labelledby="problems-title">
  <h2 class="wide" id="problems-title">Problems I solved</h2>
- <div class="cs-grid">
+ <div class="cs-grid g-full">
   <div><h3 class="cs-h4">The knob and the web slider fought each other</h3><p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. The firmware averages eight knob readings, and the knob only takes back control from the web slider after a turn of more than 75 counts (out of 1023), so noise leaves the web setting alone.</p></div>
   <div><h3 class="cs-h4">A background tab tripped the watchdog</h3><p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat stopped and the motor stopped with it. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p></div>
   <div><h3 class="cs-h4">The if/else chain kept growing</h3><p>I rewrote the firmware as an explicit state machine with switch/case. The behaviour became predictable and much easier to debug.</p></div>
@@ -410,41 +529,45 @@
 
 <section class="cs-sec" aria-labelledby="limits-title">
  <h2 class="wide" id="limits-title">Limitations</h2>
- <div class="cs-body"><p>The motor shares the logic 5&nbsp;V rail. That is fine for a small hobby motor; a larger one needs its own supply with a common ground. Here is what happens when other parts fail:</p></div>
- <div class="table-wrap">
-  <table class="ttable ttable-failures">
-              <thead>
-                <tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Caught by</th></tr>
+ <div class="g-7 cs-body"><p>The motor shares the logic 5&nbsp;V rail. That is fine for a small hobby motor; a larger one needs its own supply with a common ground. If a second dashboard tab is open, it keeps sending heartbeats, so closing one tab doesn't stop the motor.</p>
+  <p>Here is what happens when other parts fail:</p></div>
+ <div class="g-full table-wrap">
+  <table role="table" class="ttable is-stacked failures">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="col">Failure</th><th role="columnheader" scope="col">What happens</th><th role="columnheader" scope="col">Caught by</th></tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>USB cable unplugged</td>
-                  <td>The Uno loses power, and so does the motor, which runs from the Uno's 5&nbsp;V pin. Plugged back in, the Uno starts in <code>MANUAL_OFF</code>. The dashboard keeps showing the last telemetry, because it never checks how old it is.</td>
-                  <td>Hardware: no power, no motor</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <td role="cell" data-label="Failure">USB cable unplugged</td>
+                  <td role="cell" data-label="What happens">The Uno loses power, and so does the motor, which runs from the Uno's 5&nbsp;V pin. Plugged back in, the Uno starts in <code>MANUAL_OFF</code>. The dashboard keeps showing the last telemetry, because it never checks how old it is.</td>
+                  <td role="cell" data-label="Caught by">Hardware: no power, no motor</td>
                 </tr>
-                <tr>
-                  <td>Pot wiper disconnected</td>
-                  <td>A0 floats. In <code>MANUAL_ON</code> the speed follows the drift once it passes 12 counts; in <code>WEB_OVERRIDE</code> a drift of more than 75 counts hands control to the knob.</td>
-                  <td>Nothing. The 8-reading average and the 12 and 75 count guards filter noise but can't tell a broken wire from a turn.</td>
+                <tr role="row">
+                  <td role="cell" data-label="Failure">Pot wiper disconnected</td>
+                  <td role="cell" data-label="What happens">A0 floats. In <code>MANUAL_ON</code> the speed follows the drift once it passes 12 counts; in <code>WEB_OVERRIDE</code> a drift of more than 75 counts hands control to the knob.</td>
+                  <td role="cell" data-label="Caught by">Nothing. The 8-reading average and the 12 and 75 count guards filter noise but can't tell a broken wire from a turn.</td>
                 </tr>
-                <tr>
-                  <td>Motor stalls</td>
-                  <td>The firmware keeps the same PWM: it has no current sensing and no encoder. Stall current flows through the S8050 and the Uno's 5&nbsp;V rail, which comes from the Pi's USB port.</td>
-                  <td>Nothing in firmware</td>
+                <tr role="row">
+                  <td role="cell" data-label="Failure">Motor stalls</td>
+                  <td role="cell" data-label="What happens">The firmware keeps the same PWM: it has no current sensing and no encoder. Stall current flows through the S8050 and the Uno's 5&nbsp;V rail, which comes from the Pi's USB port.</td>
+                  <td role="cell" data-label="Caught by">Nothing in firmware</td>
                 </tr>
-                <tr>
-                  <td>Malformed packet</td>
-                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked. In the direct-serial version, an empty <code>&lt;&gt;</code> reuses leftover buffer bytes, so after <code>&lt;1,150&gt;</code> it sets the speed again.</td>
-                  <td>Uno firmware framing, partly</td>
+                <tr role="row">
+                  <td role="cell" data-label="Failure">Malformed packet</td>
+                  <td role="cell" data-label="What happens">Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked. In the direct-serial version, an empty <code>&lt;&gt;</code> reuses leftover buffer bytes, so after <code>&lt;1,150&gt;</code> it sets the speed again.</td>
+                  <td role="cell" data-label="Caught by">Uno firmware framing, partly</td>
                 </tr>
               </tbody>
             </table>
  </div>
- <h3 class="cs-h3">Next revision</h3>
+</section>
+
+<section class="cs-sec is-short" aria-labelledby="next-title">
+ <h2 class="wide" id="next-title">Next revision</h2>
  <div class="cs-body"><p>Closed-loop speed control with an encoder motor and a PI loop, with a step-response plot of setpoint against measured speed.</p></div>
 </section>
 
-<section class="cs-sec" aria-labelledby="source-title">
+<section class="cs-sec is-short" aria-labelledby="source-title">
  <h2 class="wide" id="source-title">Source</h2>
  <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Firmware, bridge and dashboard on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog/blob/main/docs/stop_time_test.md">Stop-time test write-up</a><a class="link" href="../index.html#projects">All projects</a></div>
 </section>
