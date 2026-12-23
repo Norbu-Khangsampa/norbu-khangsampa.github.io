@@ -6,6 +6,12 @@
 #hovercraft-title{view-transition-name:hovercraft}
 #sentinel-title{view-transition-name:sentinel}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* the title's box hugs its words, so it keeps its shape from page to page */
+#watchdog-title,#hovercraft-title,#sentinel-title{width:fit-content;max-width:100%}
+/* the pages swap at once and only the one title travels, so nothing shows double */
+::view-transition-group(*){animation-duration:240ms;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-old(watchdog),::view-transition-old(hovercraft),::view-transition-old(sentinel){display:none}
+::view-transition-new(root),::view-transition-new(watchdog),::view-transition-new(hovercraft),::view-transition-new(sentinel){animation:none}
 
 .metric{white-space:nowrap}
 
@@ -13,12 +19,17 @@
 .mount-view{position:relative}
 #mount{display:block;width:100%;height:640px;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse 30% 8% at 50% 88%,rgba(20,30,25,.28),transparent)}
 #mount:active{cursor:grabbing}
-.mount-still{display:block;width:100%;height:auto}
+/* the CAD picture stands in until the 3D has drawn, and stays if it can't */
+.mount-still{display:block;width:100%;height:640px;object-fit:contain}
+.mount-view>#mount+.mount-still{position:absolute;inset:0;pointer-events:none}
+@media(min-width:1001px){.spread #mount,.spread .mount-still{height:760px}}
 #mount-names{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #mount-names span{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;padding-left:var(--s6);background:linear-gradient(var(--green),var(--green)) 0 50%/24px 2px no-repeat}
-.mount-ctl{display:flex;gap:var(--s3);align-items:center;font-weight:600;max-width:400px;margin:var(--s3) 0}
+.mount-ctl{display:flex;gap:var(--s3);align-items:center;font-weight:600;max-width:480px;margin:var(--s3) auto}
+.mount-ctl[hidden]{display:none}
 .mount-ctl input{flex:1;accent-color:var(--green);height:24px;cursor:pointer}
-.mount figcaption{max-width:64ch}
+.mount figcaption{max-width:64ch;margin:0 auto}
+.cs-mount .mount-ctl,.cs-mount .mount figcaption{margin-left:0;margin-right:0}
 .cs-mount{padding:0 var(--s7) var(--s9)}
 .cs-mount .mount{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--s7)}
 .cs-mount .mount-view{grid-row:1/5}
@@ -26,15 +37,16 @@
 .cs-mount .mount figcaption{grid-column:2;grid-row:3}
 #mount:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 
-/* PID replay button sits on concrete, not on the dark panel */
-#race{margin-top:var(--s4);color:var(--green);border:2px solid var(--green);font-size:16px;line-height:24px}
-#race:hover{background:var(--green);color:var(--concrete)}
+/* PID replay button: sits on concrete, not on the dark panel */
+#race{color:var(--green);border:2px solid var(--green);font-size:16px;line-height:24px}
+@media(hover:hover) and (pointer:fine){#race:hover{background-color:var(--green);color:var(--concrete)}}
+@media(prefers-reduced-motion:reduce){#race{display:none}}
 #race:focus-visible{outline-color:var(--green)}
 
 @media(max-width:1100px){
  .cs-mount .mount{display:block}
 }
 @media(max-width:700px){
- #mount{height:480px}
+ #mount,.mount-still{height:480px}
  .cs-mount{padding:0 var(--s5) var(--s8)}
 }

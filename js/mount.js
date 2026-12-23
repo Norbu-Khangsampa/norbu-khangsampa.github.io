@@ -3,20 +3,27 @@
 (function () {
   var c = document.getElementById('mount'), slider = document.getElementById('apart'), names = document.getElementById('mount-names');
   if (!c) return;
-  var gl = c.getContext('webgl', { antialias: true });
+  var gl = c.getContext('webgl', { antialias: true }), stopped = false;
+  // The CAD picture covers the empty canvas until the first 3D frame is drawn.
+  var img = new Image();
+  img.src = c.dataset.still; img.className = 'mount-still'; img.alt = '';
   if (!gl) return still();
+  c.after(img);
+  c.addEventListener('webglcontextlost', still);
 
-  // No WebGL, or the parts didn't load: show the CAD picture instead.
+  // No WebGL, the parts didn't load, or the browser took the 3D away: keep the picture.
   function still() {
-    var img = new Image();
-    img.src = c.dataset.still; img.className = 'mount-still'; img.alt = c.getAttribute('aria-label');
-    c.replaceWith(img); slider.parentNode.hidden = true; slider.parentNode.style.display = 'none';
+    if (stopped) return;
+    stopped = true;
+    img.alt = c.getAttribute('aria-label');
+    c.replaceWith(img); names.textContent = ''; slider.parentNode.hidden = true;
+    document.querySelectorAll('.mount-how').forEach(function (s) { s.hidden = true; });
   }
   new IntersectionObserver(function (es, ob) {
     if (!es[es.length - 1].isIntersecting) return;
     ob.disconnect();
     var s = document.createElement('script');
-    s.src = c.dataset.parts; s.onload = start; s.onerror = still;
+    s.src = c.dataset.parts; s.onload = function () { prepare([]); }; s.onerror = still;
     document.head.appendChild(s);
   }, { rootMargin: '600px' }).observe(c);
 
@@ -24,6 +31,7 @@
     white: [.95, .95, .93], orange: [.95, .36, .10], board: [.16, .45, .28] };
   var NAMES = { pads: 'Anti-slip pads', base: 'Base', mast: 'Mast', 'servo cradle': 'Servo cradle', 'base plate': 'Base plate',
     servo: 'SG90 servo', horn: 'Servo horn', 'camera cradle': 'Camera bracket' };
+  var NEAR = 120;    // px around the figure where the bracket follows the pointer
   var SHARP = 0.8;   // cosine of the angle where two faces count as a corner
 
   function decode(b64) {
@@ -74,7 +82,15 @@
     return { b: b, n: list.length / 6 };
   }
 
-  function start() {
+  // Work out one part at a time, with a gap between them, so a slow phone can keep scrolling.
+  function prepare(parts) {
+    if (stopped) return;
+    if (parts.length === window.MOUNT.length) return start(parts);
+    parts.push(build(window.MOUNT[parts.length]));
+    setTimeout(function () { prepare(parts); }, 0);
+  }
+
+  function start(parts) {
     function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
     var prog = gl.createProgram();
     gl.attachShader(prog, shader(gl.VERTEX_SHADER,
@@ -93,14 +109,27 @@
     ['view', 'pan', 'lift', 'color', 'eye', 'sun', 'ink'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     var aPos = gl.getAttribLocation(prog, 'pos'), aNor = gl.getAttribLocation(prog, 'nor');
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aNor);
-    var parts = window.MOUNT.map(build);
     parts.forEach(function (p) {
       if (!p.name) return;
       p.tag = document.createElement('span'); p.tag.textContent = p.name; names.appendChild(p.tag);
     });
 
-    var yaw = 0.55, pitch = 0.34, pan = 0, panGoal = -0.5, apart = 1, apartGoal = 1, raf = null, last = 0, drag = null;
     var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    // The parts start pulled apart and slide together once, unless the figure is
+    // already on screen or motion is reduced: then they start together.
+    var box = c.getBoundingClientRect(), seen = box.top < innerHeight - box.height / 2 && box.bottom > box.height / 2;
+    var intro = !seen && !reduce.matches;
+    var yaw = 0.55, pitch = 0.34, side = 0, pan = -yaw, panGoal = -yaw, apart = intro ? 1 : 0, apartGoal = apart, raf = null, last = 0, drag = null;
+    slider.value = apart * 100;
+
+    // Aim the bracket at the pointer, within the servo's 90 degrees each way
+    function aim() { panGoal = Math.max(-1.57, Math.min(1.57, -yaw - Math.atan(side * 1.4))); }
+    function turn(dx, dy) {
+      yaw += dx;
+      yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));   // keep within half a turn, so the aim still works after a full spin
+      pitch = Math.max(-0.1, Math.min(1.3, pitch + dy));
+      aim(); kick();
+    }
     function use(buf, mode) {
       gl.bindBuffer(gl.ARRAY_BUFFER, buf.b);
       gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(aNor, 3, gl.FLOAT, false, 24, 12);
@@ -109,7 +138,7 @@
     function draw() {
       var ratio = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
       var W = Math.round(w * ratio), H = Math.round(h * ratio);
-      if (!W || !H) return;
+      if (!W || !H || stopped) return;
       if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
       gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       // the eye looks from +Y, the side the camera faces
@@ -139,37 +168,38 @@
       apart += (apartGoal - apart) * Math.min(1, dt * 5); pan += (panGoal - pan) * Math.min(1, dt * 6);
       var rest = Math.abs(apart - apartGoal) + Math.abs(pan - panGoal) < 0.002;
       if (rest || reduce.matches) { apart = apartGoal; pan = panGoal; rest = true; }
+      if (intro) slider.value = Math.round(apart * 100);   // the slider shows what the parts are doing
+      if (rest && apartGoal === 0) intro = false;
       draw();
       raf = rest ? null : requestAnimationFrame(frame);
     }
-    function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+    function kick() { if (!raf && !stopped) { last = 0; raf = requestAnimationFrame(frame); } }
 
-    slider.addEventListener('input', function () { apartGoal = slider.value / 100; kick(); });
+    slider.addEventListener('input', function () { intro = false; apartGoal = slider.value / 100; kick(); });
     c.addEventListener('keydown', function (e) {
       var d = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
       if (!d) return;
-      e.preventDefault(); yaw += d[0]; pitch = Math.max(-0.1, Math.min(1.3, pitch + d[1])); kick();
+      e.preventDefault(); turn(d[0], d[1]);
     });
-    c.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;   // left button or touch only
+      drag = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId);
+    });
     ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { drag = null; }); });
     window.addEventListener('pointermove', function (e) {
       var b = c.getBoundingClientRect();
-      if (b.bottom < 0 || b.top > innerHeight) return;
       if (drag) {
-        yaw += (e.clientX - drag[0]) * 0.008;
-        pitch = Math.max(-0.1, Math.min(1.3, pitch + (e.clientY - drag[1]) * 0.006));
+        turn((e.clientX - drag[0]) * 0.008, (e.clientY - drag[1]) * 0.006);
         drag = [e.clientX, e.clientY];
-      }
-      // aim the bracket at the pointer, within the servo's 90 degrees each way
-      var side = (e.clientX - b.left - b.width / 2) / (b.width / 2);
-      panGoal = Math.max(-1.57, Math.min(1.57, -yaw - Math.atan(side * 1.4)));
-      kick();
+      } else if (e.clientX < b.left - NEAR || e.clientX > b.right + NEAR || e.clientY < b.top - NEAR || e.clientY > b.bottom + NEAR) return;
+      side = (e.clientX - b.left - b.width / 2) / (b.width / 2);
+      aim(); kick();
     }, { passive: true });
     new ResizeObserver(kick).observe(c);
-    // the parts slide together once, when the figure first comes into view
-    new IntersectionObserver(function (es, ob) {
-      if (es[es.length - 1].isIntersecting) { ob.disconnect(); apartGoal = slider.value / 100; kick(); }
+    if (intro) new IntersectionObserver(function (es, ob) {
+      if (es[es.length - 1].isIntersecting) { ob.disconnect(); if (intro) { apartGoal = 0; kick(); } }
     }, { threshold: 0.5 }).observe(c);
     draw();
+    if (!stopped) img.remove();
   }
 })();

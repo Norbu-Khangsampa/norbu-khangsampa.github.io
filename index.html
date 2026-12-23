@@ -21,6 +21,13 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/hero.css">
+<link rel="canonical" href="https://norbu-khangsampa.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tenzin Norbu Gurung","url":"https://norbu-khangsampa.github.io/","email":"mailto:norbukhangsampa11@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Kent State"},"address":{"@type":"PostalAddress","addressLocality":"Kent","addressRegion":"OH"},"sameAs":["https://www.linkedin.com/in/tenzin-norbu-gurung/","https://github.com/Norbu-Khangsampa"]}</script>
+<!-- Without JavaScript: show the menu links and pictures, hide what can't work -->
+<noscript><style>
+.menu,.mount-view,.mount-ctl,.mount-how,#race,#dither{display:none!important}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{display:flex!important;flex-wrap:wrap;gap:0 16px}}
+</style></noscript>
 </head>
 <body>
 
@@ -225,59 +232,69 @@
  </div>
 </section>
 
-<div class="sechead" id="projects"><h2 class="wide">Projects</h2></div>
+<div class="sechead is-main" id="projects"><h2 class="wide">Projects</h2></div>
 
-<!-- 01 MOTOR WATCHDOG -->
-<section class="spread r" id="watchdog" aria-labelledby="watchdog-title">
- <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-system-800.webp 800w, assets/photos/testbed-system.webp 1549w" sizes="(max-width:1000px) 100vw, 56vw" type="image/webp"><img class="cut" src="assets/photos/testbed-system.png" width="1549" height="896" alt="" loading="lazy" decoding="async"></picture></a>
- <div class="info">
-  <span class="tape">Personal build, fall 2026</span>
-  <h3 class="wide" id="watchdog-title">Motor control watchdog</h3>
-  <div class="metric"><span class="hl">2002 ms</span></div>
-  <p class="cap soft">From link loss to motor stop in 19 of 20 trials; the other stopped at 2003 ms. All 20 stayed locked until reset.</p>
-  <p class="d">If the network drops, the motor stops by itself and stays stopped until a person resets it. The safety decision lives on the Arduino, so a crashed Pi or a closed browser tab can't leave the motor running.</p>
-  <div class="plate"><i></i><div class="ph">Watchdog unit</div>
+<!-- 01 MOTOR WATCHDOG: the lead, words first, then the bench photo edge to edge -->
+<section class="lead" id="watchdog" aria-labelledby="watchdog-title">
+ <div class="lead-top">
+  <div>
+   <span class="tape">Personal build, fall 2026</span>
+   <h3 class="wide" id="watchdog-title">Motor <br>control <br>watchdog</h3>
+  </div>
+  <div class="lead-text">
+   <div class="metric"><span class="hl">2002 ms</span></div>
+   <p class="cap soft">From the last heartbeat to motor power off in 19 of 20 trials; the other took 2003 ms. In all 20, the Arduino ignored a restart command.</p>
+   <p class="d">If the network drops, the motor stops by itself and stays stopped until a person resets it. The Arduino makes that decision, so a crashed Pi or a closed browser tab can't leave the motor running under web control.</p>
+  </div>
+ </div>
+ <a class="lead-photo" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-bench-800.webp 800w, assets/photos/testbed-bench-1200.webp 1200w, assets/photos/testbed-bench.webp 1600w" sizes="100vw" type="image/webp"><img src="assets/motor-setup.jpg" width="1600" height="900" alt="The testbed on a dark table: a small DC motor, a breadboard and an Arduino Uno on the left, with a blue USB cable running to a Raspberry Pi 5 on the right." loading="lazy" decoding="async"></picture></a>
+ <div class="lead-foot">
+  <div class="plate is-flat"><i></i><div class="ph">Watchdog unit</div>
    <dl><div><dt>Controller</dt><dd>Arduino Uno, written in C</dd></div>
    <div><dt>Supervisor</dt><dd>Raspberry Pi 5 web dashboard</dd></div>
-   <div><dt>Safety rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
+   <div><dt>Timeout rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
    <div><dt>Reset</dt><dd>Physical button only</dd></div>
-   <div><dt>Tested</dt><dd>20 link-cut trials, logged to CSV</dd></div></dl></div>
-  <div class="plinks"><a class="link" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Source on GitHub</a></div>
+   <div><dt>Tested</dt><dd>20 lost-heartbeat trials, logged to CSV</dd></div></dl></div>
+  <div class="plinks"><a class="link" href="assets/demo-30s.mp4">Watch the 30-second demo</a><a class="link log" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Source on GitHub</a></div>
  </div>
 </section>
 
 <!-- 02 HOVERCRAFT -->
-<section class="spread" id="hovercraft" aria-labelledby="hovercraft-title">
- <a class="obj" href="projects/hovercraft.html" aria-label="Read the hovercraft build log"><picture><source srcset="assets/photos/hovercraft-800.webp 800w, assets/photos/hovercraft.webp 1073w" sizes="(max-width:1000px) 100vw, 56vw" type="image/webp"><img class="cut" src="assets/photos/hovercraft.png" width="1073" height="735" alt="The team's hovercraft: a balsa hull painted with red spots, the ESC and servo on a deck plank, and the propeller inside a round duct at the back." loading="lazy" decoding="async"></picture></a>
+<section class="spread craft" id="hovercraft" aria-labelledby="hovercraft-title">
+ <a class="obj" href="projects/hovercraft.html" aria-label="Read the hovercraft build log"><picture>
+<source srcset="assets/photos/hovercraft-cut-800.webp 800w, assets/photos/hovercraft-cut.webp 1078w" sizes="(max-width:1000px) 100vw, 60vw" type="image/webp">
+  <img class="cut" src="assets/photos/hovercraft-cut.webp" width="1078" height="786" alt="The team's hovercraft: a balsa base painted with red spots, the round lift shroud in the middle with the ESC and servo on a plank across it, the thrust ring and its propeller at the back, the rudder behind the ring, and two wooden arms at the front." loading="lazy" decoding="async"></picture></a>
  <div class="info">
   <span class="tape">Team of six, spring 2025</span>
-  <h3 class="wide" id="hovercraft-title">Hovercraft competition</h3>
+  <h3 class="wide" id="hovercraft-title">Hovercraft <br>competition</h3>
   <div class="metric"><span class="hl">2nd of 18</span></div>
-  <p class="cap soft">I led propulsion. The finished craft weighed 605 g against an 800 g limit.</p>
-  <p class="d">A light, steerable craft that placed second of eighteen teams while staying under its weight limit and its budget.</p>
-  <div class="plate"><i></i><div class="ph">Hovercraft</div>
-   <dl><div><dt>My role</dt><dd>Propulsion lead</dd></div>
-   <div><dt>Weight</dt><dd>605 g, limit 800 g</dd></div>
-   <div><dt>Thrust</dt><dd>Ducted propeller with an ESC</dd></div>
-   <div><dt>Steering</dt><dd>Servo-driven rudder</dd></div>
-   <div><dt>Budget</dt><dd>515.54 of 600 units spent</dd></div></dl></div>
-  <div class="plinks"><a class="link" href="projects/hovercraft.html">Read the build log</a><a class="link" href="assets/hovercraft-wrap-up-slides.pdf">Team wrap-up slides (PDF)</a></div>
+  <p class="cap soft">Placed second of eighteen teams. I led propulsion. The finished craft weighed 605&nbsp;g against an 800&nbsp;g limit.</p>
+  <p class="d">One shrouded fan lifts the craft and a second one pushes it. We built it from balsa and cardboard and stayed under the weight limit and the budget.</p>
+  <div class="plinks"><a class="link log" href="projects/hovercraft.html">Read the build log</a><a class="link" href="assets/hovercraft-wrap-up-slides.pdf">Team wrap-up slides (PDF)</a></div>
  </div>
+ <div class="plate is-flat"><i></i><div class="ph">Hovercraft</div>
+  <dl><div><dt>My role</dt><dd>Propulsion lead</dd></div>
+  <div><dt>Weight</dt><dd>605 g, limit 800 g</dd></div>
+  <div><dt>Fans</dt><dd>One for lift, one for thrust, both shrouded</dd></div>
+  <div><dt>Steering</dt><dd>Servo-driven rudder</dd></div>
+  <div><dt>Budget</dt><dd>515.54 of 600 units spent</dd></div></dl></div>
 </section>
 
 <!-- 03 PI SENTINEL -->
 <section class="spread r" id="sentinel-project" aria-labelledby="sentinel-title">
  <div class="obj"><figure class="plotfig mount">
-  <div class="mount-view"><canvas id="mount" tabindex="0" role="img" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="js/mount-data.js" data-still="assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
+  <div class="mount-view"><canvas id="mount" tabindex="0" role="application" aria-describedby="mount-note" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="js/mount-data.js" data-still="assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
   <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
-  <figcaption class="small soft">The mount Binayak Silwal and I designed, in 3D from our CAD files. Pull it apart, or drag or use the arrow keys to look around. The servo is meant to turn the orange bracket; here it follows your pointer. Not printed yet.</figcaption>
+  <noscript><img class="mount-still" src="assets/photos/camera-mount-assembled.webp" alt="CAD model of the camera mount"></noscript>
+  <figcaption class="small soft" id="mount-note">The mount Binayak Silwal and I designed, in 3D from our CAD files. <span class="mount-how">Pull it apart, or drag or use the arrow keys to look around.</span> The servo is meant to turn the orange bracket<span class="mount-how">; here it follows your pointer</span>. Not printed yet.</figcaption>
  </figure></div>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
-  <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
-  <div class="metric"><span class="hl">±20 px</span></div>
-  <p class="cap soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. How well it does that isn't measured yet.</p>
+  <h3 class="wide" id="sentinel-title">Pi <br>Sentinel</h3>
+  <div class="metric"><span class="hl">29.8 FPS</span></div>
+  <p class="cap soft">Measured camera speed at 640×480 over three 30-second runs. The detection and control code took 1.7 ms per frame on average, with the target out of view.</p>
   <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. It followed the target when I built it in spring 2026, but I didn't record it. When I set it up again in December to measure it, the servo stopped turning the camera. Detection is measured, and tracking is next. A new camera mount is designed in CAD and ready to 3D print.</p>
+  <p class="hold small soft">The code holds the servo still while the target is within 20 px of center, to avoid jitter. How well it does that isn't measured yet.</p>
   <div class="plate"><i></i><div class="ph">Vision tracker</div>
    <dl><div><dt>Vision</dt><dd>Raspberry Pi camera, OpenCV</dd></div>
    <div><dt>Finds the target by</dt><dd>Color threshold, largest shape</dd></div>
@@ -288,35 +305,35 @@
  </div>
 </section>
 
-<!-- 04 PID -->
-<section class="spread" id="pid-project" aria-labelledby="pid-title">
- <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response, drawn at its actual speed. Solid: retuned gains. Dashed: baseline gains.</figcaption><button class="bench-btn" type="button" id="race">Run it again</button></figure></div>
+<!-- 04 PID: a short closing band -->
+<section class="band" id="pid-project" aria-labelledby="pid-title">
  <div class="info">
   <span class="tape">MATLAB, fall 2025</span>
   <h3 class="wide" id="pid-title">PID speed control</h3>
   <div class="metric"><span class="hl">0.93 s</span></div>
-  <p class="cap soft">Time to settle within 2% of target speed, down from 1.72 s. Overshoot fell from 44.2% to 38.2%. These are simulation results, not hardware tests.</p>
-  <p class="d">I modeled a DC motor in MATLAB and retuned its PID gains so it reaches and holds its target speed in about half the time.</p>
-  <div class="plate"><i></i><div class="ph">Speed controller</div>
-   <dl><div><dt>Model</dt><dd>DC motor transfer function</dd></div>
-   <div><dt>Baseline gains</dt><dd>Kp 10, Ki 20, Kd 0.5</dd></div>
-   <div><dt>Retuned gains</dt><dd>Kp 30, Ki 50, Kd 1.2</dd></div>
-   <div><dt>Settling (2%)</dt><dd>1.72 s to 0.93 s</dd></div>
-   <div><dt>Overshoot</dt><dd>44.2% to 38.2%</dd></div></dl></div>
+  <p class="cap soft">Time to settle within 2% of target speed, down from 1.72&nbsp;s. Overshoot fell from 44.2% to 38.2%. These are simulation results, not hardware tests.</p>
+  <p class="d">I modeled a DC motor in MATLAB with assumed motor values and raised the PID gains. In simulation it settles in about half the time, but overshoot is still 38.2%.</p>
   <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/MATLAB_PROJECTS/blob/main/PID_Control_of_DC_Motor_Speed.m">MATLAB code on GitHub</a></div>
  </div>
+ <figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 360" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."><g font-family="Archivo" font-size="14" fill="var(--green-soft)"><text x="48" y="340" text-anchor="middle">0.0 s</text><text x="187.20000000000002" y="340" text-anchor="middle">0.5 s</text><text x="326.40000000000003" y="340" text-anchor="middle">1.0 s</text><text x="465.59999999999997" y="340" text-anchor="middle">1.5 s</text><text x="604.8000000000001" y="340" text-anchor="middle">2.0 s</text><text x="744" y="340" text-anchor="middle">2.5 s</text><text x="36" y="317" text-anchor="end">0.0</text><text x="36" y="227" text-anchor="end">0.5</text><text x="36" y="137" text-anchor="end">1.0</text><text x="36" y="47" text-anchor="end">1.5</text></g><line x1="48" y1="312" x2="744" y2="312" stroke="var(--green)" stroke-width="2"></line><line x1="48" y1="24" x2="48" y2="312" stroke="var(--green)" stroke-width="2"></line><line x1="48" y1="132" x2="744" y2="132" stroke="var(--green)" stroke-dasharray="4 6" opacity=".5"></line><g><path d="M48.0 312.0L53.6 301.8L59.1 289.6L64.7 275.7L70.3 260.5L75.8 244.2L81.4 227.3L87.0 210.1L92.5 192.8L98.1 175.8L103.7 159.3L109.2 143.5L114.8 128.7L120.4 114.9L126.0 102.3L131.5 91.0L137.1 81.2L142.7 72.8L148.2 65.9L153.8 60.4L159.4 56.4L164.9 53.8L170.5 52.5L176.1 52.5L181.6 53.6L187.2 55.8L192.8 58.9L198.3 62.8L203.9 67.5L209.5 72.7L215.0 78.4L220.6 84.4L226.2 90.6L231.7 96.9L237.3 103.2L242.9 109.5L248.4 115.5L254.0 121.3L259.6 126.8L265.2 131.9L270.7 136.5L276.3 140.7L281.9 144.4L287.4 147.6L293.0 150.3L298.6 152.4L304.1 154.1L309.7 155.2L315.3 155.9L320.8 156.1L326.4 155.9L332.0 155.3L337.5 154.4L343.1 153.3L348.7 151.8L354.2 150.2L359.8 148.3L365.4 146.4L370.9 144.3L376.5 142.3L382.1 140.2L387.6 138.1L393.2 136.1L398.8 134.2L404.4 132.4L409.9 130.7L415.5 129.1L421.1 127.7L426.6 126.5L432.2 125.4L437.8 124.6L443.3 123.9L448.9 123.3L454.5 123.0L460.0 122.8L465.6 122.7L471.2 122.8L476.7 123.1L482.3 123.4L487.9 123.8L493.4 124.4L499.0 125.0L504.6 125.6L510.1 126.3L515.7 127.1L521.3 127.8L526.8 128.6L532.4 129.3L538.0 130.0L543.6 130.7L549.1 131.4L554.7 132.0L560.3 132.5L565.8 133.0L571.4 133.5L577.0 133.9L582.5 134.2L588.1 134.5L593.7 134.7L599.2 134.8L604.8 134.9L610.4 134.9L615.9 134.9L621.5 134.9L627.1 134.8L632.6 134.6L638.2 134.4L643.8 134.3L649.3 134.0L654.9 133.8L660.5 133.6L666.0 133.3L671.6 133.1L677.2 132.8L682.8 132.6L688.3 132.3L693.9 132.1L699.5 131.9L705.0 131.7L710.6 131.6L716.2 131.4L721.7 131.3L727.3 131.2L732.9 131.1L738.4 131.0L744.0 131.0" fill="none" stroke="var(--green-soft)" stroke-width="2" stroke-dasharray="8 6"></path><path d="M48.0 312.0L53.6 287.5L59.1 258.8L64.7 227.9L70.3 196.7L75.8 166.8L81.4 139.5L87.0 115.8L92.5 96.3L98.1 81.3L103.7 70.9L109.2 65.0L114.8 63.1L120.4 64.8L126.0 69.5L131.5 76.3L137.1 84.8L142.7 94.2L148.2 104.0L153.8 113.5L159.4 122.4L164.9 130.3L170.5 137.0L176.1 142.3L181.6 146.2L187.2 148.7L192.8 149.9L198.3 149.9L203.9 149.0L209.5 147.3L215.0 145.0L220.6 142.3L226.2 139.4L231.7 136.5L237.3 133.8L242.9 131.3L248.4 129.2L254.0 127.4L259.6 126.2L265.2 125.3L270.7 124.8L276.3 124.7L281.9 124.9L287.4 125.4L293.0 126.1L298.6 127.0L304.1 127.9L309.7 128.8L315.3 129.7L320.8 130.6L326.4 131.3L332.0 132.0L337.5 132.5L343.1 132.8L348.7 133.1L354.2 133.2L359.8 133.2L365.4 133.1L370.9 133.0L376.5 132.8L382.1 132.5L387.6 132.3L393.2 132.0L398.8 131.8L404.4 131.6L409.9 131.4L415.5 131.2L421.1 131.1L426.6 131.0L432.2 131.0L437.8 131.0L443.3 131.1L448.9 131.1L454.5 131.2L460.0 131.3L465.6 131.4L471.2 131.5L476.7 131.6L482.3 131.7L487.9 131.7L493.4 131.8L499.0 131.9L504.6 131.9L510.1 131.9L515.7 131.9L521.3 131.9L526.8 131.9L532.4 131.9L538.0 131.9L543.6 131.9L549.1 131.9L554.7 131.9L560.3 131.8L565.8 131.8L571.4 131.8L577.0 131.8L582.5 131.8L588.1 131.8L593.7 131.8L599.2 131.8L604.8 131.8L610.4 131.8L615.9 131.8L621.5 131.9L627.1 131.9L632.6 131.9L638.2 131.9L643.8 131.9L649.3 131.9L654.9 131.9L660.5 131.9L666.0 131.9L671.6 131.9L677.2 131.9L682.8 131.9L688.3 131.9L693.9 131.9L699.5 131.9L705.0 131.9L710.6 131.9L716.2 131.9L721.7 131.9L727.3 131.9L732.9 131.9L738.4 131.9L744.0 131.9" fill="none" stroke="var(--green)" stroke-width="4"></path><line x1="306.912" y1="24" x2="306.912" y2="312" stroke="var(--orange)" stroke-width="2"></line><line x1="526.848" y1="24" x2="526.848" y2="312" stroke="var(--green-soft)" stroke-dasharray="2 4"></line></g><text x="314.912" y="40" font-family="Archivo" font-weight="700" font-size="14" fill="var(--green)">Retuned settles at 0.93 s</text><text x="534.848" y="40" font-family="Archivo" font-size="14" fill="var(--green-soft)">Baseline, 1.72 s</text></svg><figcaption class="small soft">Simulated step response. Solid: retuned gains. Dashed: baseline gains.</figcaption>
+  <button class="bench-btn" type="button" id="race">Play it at actual speed</button></figure>
+ <div class="plate is-flat is-3"><i></i><div class="ph">Speed controller</div>
+  <dl><div><dt>Model</dt><dd>DC motor transfer function</dd></div>
+  <div><dt>Baseline gains</dt><dd>Kp 10, Ki 20, Kd 0.5</dd></div>
+  <div><dt>Retuned gains</dt><dd>Kp 30, Ki 50, Kd 1.2</dd></div></dl></div>
 </section>
 
 <div class="sechead" id="research"><h2 class="wide">Research</h2></div>
 <section class="research">
  <div>
-  <h3 class="wide">Sending touch over unsteady wireless links</h3>
+  <h3>Sending touch over unsteady wireless links</h3>
   <p class="small soft">Kent State SURE, summer 2026. Eight weeks full-time with a faculty advisor.</p>
-  <p>When a wireless link starts to stutter, my proposed method sends fewer, more meaningful touch updates instead of flooding the network. It tracks how unsteady the link is from moment to moment and widens the perceptual deadband to match.</p>
+  <p>When a wireless link starts to stutter, my proposed method sends fewer, more meaningful touch updates instead of flooding the network. It tracks how unsteady the link is from moment to moment and raises the smallest change worth sending (the perceptual deadband) to match.</p>
   <p>I wrote the literature review, formal proposal, methodology, draft test plan and an eight-week implementation roadmap.</p>
   <p class="small soft">Formal title: Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks.</p>
  </div>
  <figure><canvas id="dither" width="300" height="180" role="img" aria-label="Concept drawing: packet jitter with one spike, and the deadband band widening during the spike"></canvas>
+  <noscript><p class="small">This drawing needs JavaScript.</p></noscript>
   <figcaption class="small soft">Concept model of the proposed method. This is a proposal; no experimental data yet.</figcaption></figure>
 </section>
 
@@ -326,13 +343,15 @@
  <div><b>Control modeling</b><span>MATLAB transfer functions, step response, PID tuning</span><span class="ev small"><a class="link" href="#pid-project">PID speed control</a></span></div>
  <div><b>Vision and Linux</b><span>Python, OpenCV, Raspberry Pi, systemd, MQTT, Flask, Git</span><span class="ev small"><a class="link" href="#sentinel-project">Pi Sentinel</a></span></div>
  <div><b>Hardware</b><span>Transistor drive stages, flyback protection, schematics, multimeter debugging</span><span class="ev small"><a class="link" href="#watchdog">Motor watchdog</a></span></div>
- <div><b>CAD and fabrication</b><span>Autodesk Inventor 2025, lathe and mill, stick, MIG and oxyacetylene welding</span><span class="ev small"><a class="link" href="#hovercraft">Hovercraft</a></span></div>
+ <div><b>CAD</b><span>Autodesk Inventor 2025</span><span class="ev small"><a class="link" href="#sentinel-project">Pi Sentinel camera mount</a></span></div>
+ <div><b>Fabrication</b><span>Lathe and mill, stick, MIG and oxyacetylene welding</span><span class="ev small">Materials and Processes lab, spring 2025</span></div>
 </div>
 
 <div class="sechead" id="about"><h2 class="wide">About</h2></div>
 <section class="about">
- <p class="big">A camera that turns a servo to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to one question: what should a machine do when the signal arrives late, or not at all?</p>
- <div><p>I study Mechatronics Engineering at Kent State and graduate in May 2028. I focus on controls and embedded motion control, and I treat networked dashboards as a supervision layer rather than the main job.</p>
+ <p class="big">What should a machine do when the signal arrives late, or not at all?</p>
+ <p>A camera I'm building to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to that one question.</p>
+ <div><p>I study Mechatronics Engineering at Kent State and graduate in May 2028. I focus on controls and embedded motion control. In my motor project the Arduino makes the stop decision, and the web dashboard sends commands and shows status.</p>
  <p class="small soft next">Next semester: PLCs, control systems and electronic devices.</p></div>
 </section>
 </main>
@@ -340,7 +359,7 @@
 <footer class="foot" id="contact">
  <p class="small">Contact</p>
  <a class="mail" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11<wbr>@gmail.com</a>
- <div class="row small"><button class="btn2" type="button" data-copy="norbukhangsampa11@gmail.com" aria-live="polite">Copy email</button><a class="link" href="assets/resume.pdf">Resume (PDF)</a><a class="link" href="https://www.linkedin.com/in/tenzin-norbu-gurung/">LinkedIn</a><a class="link" href="https://github.com/Norbu-Khangsampa">GitHub</a><span>Kent, OH, open to relocation</span></div>
+ <div class="row small"><button class="btn2" type="button" data-copy="norbukhangsampa11@gmail.com">Copy email</button><a class="link" href="assets/resume.pdf">Resume (PDF)</a><a class="link" href="https://www.linkedin.com/in/tenzin-norbu-gurung/">LinkedIn</a><a class="link" href="https://github.com/Norbu-Khangsampa">GitHub</a><span>Kent, OH, open to relocation</span></div>
  <div class="mfd small"><span>Tenzin Norbu Gurung</span><span>Made in Kent, Ohio, 2026</span></div>
 </footer>
 
