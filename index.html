@@ -19,6 +19,7 @@
 <link rel="preload" href="assets/fonts/archivo-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
@@ -29,13 +30,197 @@
 <main id="main">
 
 <section class="hero" id="top">
- <h1 class="wide name">Tenzin Norbu<br>Gurung</h1>
- <div class="rig"><img class="rig-img" src="assets/hero-bench.svg" width="1250" height="900" alt="Illustration of the hardware behind these projects laid out on a bench: the competition hovercraft with its golf-ball arms, an Arduino Uno and breadboard with an orange reset button, a Raspberry Pi 5 with its camera on a servo, a DC motor, a printed PID step-response plot, a caliper and a screwdriver." fetchpriority="high"></div>
+ <h1 class="wide name">Tenzin<br>Norbu<br>Gurung</h1>
+ <div class="rig"><svg class="rig-img" viewBox="0 -270 1250 1200" role="img" aria-label="Illustration of the motor watchdog: a Raspberry Pi 5 sends heartbeats over a USB cable to an Arduino Uno, which drives a DC motor through a breadboard with an orange reset button.">
+<defs>
+ <filter id="sh" x="-15%" y="-15%" width="140%" height="145%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b1"/><feOffset in="b1" dx="7" dy="13" result="o1"/>
+  <feComponentTransfer in="o1" result="s1"><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b2"/><feOffset in="b2" dx="1" dy="2" result="o2"/>
+  <feComponentTransfer in="o2" result="s2"><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+  <feMerge><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <filter id="shs" x="-30%" y="-30%" width="170%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b1"/><feOffset in="b1" dx="3" dy="5" result="o1"/>
+  <feComponentTransfer in="o1" result="s1"><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+  <feMerge><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5F5"/><stop offset=".5" stop-color="#C3C9CB"/><stop offset="1" stop-color="#8F979A"/></linearGradient>
+ <linearGradient id="steelh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3F5F5"/><stop offset=".5" stop-color="#C3C9CB"/><stop offset="1" stop-color="#8F979A"/></linearGradient>
+ <linearGradient id="can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9ECEC"/><stop offset=".35" stop-color="#B9C0C2"/><stop offset=".55" stop-color="#DDE1E2"/><stop offset="1" stop-color="#858D90"/></linearGradient>
+ <linearGradient id="uno" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3576AC"/><stop offset="1" stop-color="#245580"/></linearGradient>
+ <linearGradient id="pi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#387C59"/><stop offset="1" stop-color="#265B40"/></linearGradient>
+ <radialGradient id="cap" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FF8C55"/><stop offset="1" stop-color="#D9480F"/></radialGradient>
+ <pattern id="holes" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="3.5" y="3.5" width="3" height="3" fill="#B9B6AA"/></pattern>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E4E26"/><stop offset=".45" stop-color="#D9965F"/><stop offset="1" stop-color="#8E4E26"/></linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".22"/></linearGradient>
+</defs>
+<path id="cable" d="M58 499 C-16 499 -14 414 70 414 H820 C926 414 930 489 850 489" fill="none" stroke="#24506F" stroke-width="13" stroke-linecap="round" filter="url(#shs)"/>
+<g id="beats"></g>
+<g transform="translate(-442 -119) scale(1.2)">
+<g filter="url(#sh)">
+<rect x="444" y="470" width="268" height="206" rx="8" fill="url(#uno)"/>
+<circle cx="458" cy="662" r="6" fill="#1A3E5E" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="698" cy="484" r="6" fill="#1A3E5E" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="698" cy="662" r="6" fill="#1A3E5E" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="514" cy="484" r="6" fill="#1A3E5E" stroke="#C9A44C" stroke-width="2"/>
+<rect x="594" y="550" width="70" height="4" rx="1" fill="#CFE0EE" opacity=".6"/><rect x="594" y="560" width="46" height="4" rx="1" fill="#CFE0EE" opacity=".6"/>
+<rect x="418" y="488" width="76" height="54" rx="3" fill="url(#steel)" stroke="#7E8689"/><rect x="424" y="500" width="30" height="30" rx="2" fill="#5E6668"/>
+<rect x="424" y="606" width="58" height="46" rx="4" fill="#232624"/><circle cx="442" cy="629" r="9" fill="#3D4240"/>
+<rect x="554" y="476" width="94" height="14" rx="1" fill="#232624"/>
+<rect x="558" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="567" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="576" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="585" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="594" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="603" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="612" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="621" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="630" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="639" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="658" y="476" width="76" height="14" rx="1" fill="#232624"/>
+<rect x="662" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="671" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="680" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="689" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="698" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="707" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="716" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="725" y="481" width="4" height="4" fill="#C9A44C"/>
+<rect x="572" y="656" width="76" height="14" rx="1" fill="#232624"/>
+<rect x="576" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="585" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="594" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="603" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="612" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="621" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="630" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="639" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="658" y="656" width="58" height="14" rx="1" fill="#232624"/>
+<rect x="662" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="671" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="680" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="689" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="698" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="707" y="661" width="4" height="4" fill="#C9A44C"/>
+<rect x="582" y="592" width="116" height="34" rx="2" fill="#2E312F"/><circle cx="592" cy="609" r="4" fill="#1C1F1D"/>
+<rect x="586" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="586" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="594" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="594" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="602" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="602" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="610" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="610" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="618" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="618" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="626" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="626" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="634" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="634" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="642" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="642" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="650" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="650" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="658" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="658" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="666" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="666" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="674" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="674" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="682" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="682" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="690" y="587" width="4" height="5" fill="#C6CCCE"/><rect x="690" y="626" width="4" height="5" fill="#C6CCCE"/>
+<rect x="532" y="566" width="34" height="14" rx="7" fill="url(#steel)"/>
+<circle cx="524" cy="620" r="10" fill="url(#steel)" stroke="#7E8689"/><path d="M518 620h12M524 614v12" stroke="#7E8689" stroke-width="1.5"/>
+<circle cx="548" cy="620" r="10" fill="url(#steel)" stroke="#7E8689"/><path d="M542 620h12M548 614v12" stroke="#7E8689" stroke-width="1.5"/>
+<rect x="500" y="478" width="18" height="18" rx="2" fill="#B9BFC1"/><circle cx="509" cy="487" r="5" fill="#2A2D2B"/>
+<rect x="530" y="520" width="7" height="5" fill="#F5B740"/><rect x="530" y="530" width="7" height="5" fill="#9BE07A"/>
+</g>
+<g filter="url(#sh)">
+<rect x="444" y="708" width="296" height="160" rx="4" fill="#F2F0E8"/>
+<rect x="452" y="716" width="280" height="14" fill="url(#holes)"/><rect x="452" y="846" width="280" height="14" fill="url(#holes)"/>
+<line x1="452" y1="714" x2="732" y2="714" stroke="#D9473B" stroke-width="1.5"/><line x1="452" y1="862" x2="732" y2="862" stroke="#2C6FC0" stroke-width="1.5"/>
+<rect x="452" y="738" width="280" height="44" fill="url(#holes)"/><rect x="452" y="794" width="280" height="44" fill="url(#holes)"/>
+<rect x="444" y="784" width="296" height="8" fill="#E2DFD5"/>
+</g>
+<g filter="url(#shs)"><rect x="470" y="742" width="38" height="38" rx="3" fill="#3E5FA0"/><circle cx="489" cy="761" r="13" fill="#F1F1EE"/><line x1="482" y1="761" x2="496" y2="761" stroke="#9AA0A0" stroke-width="2.5"/><rect x="540" y="800" width="30" height="30" rx="3" fill="#232624"/><circle cx="555" cy="815" r="10" fill="url(#cap)"/><path d="M604 752 a11 11 0 0 1 22 0 v6 h-22 Z" fill="#232624"/><rect x="640" y="810" width="34" height="10" rx="5" fill="#232624"/><rect x="666" y="810" width="5" height="10" fill="#D7DADB"/><rect x="650" y="748" width="40" height="11" rx="5" fill="#E6D2A6"/><rect x="658" y="748" width="4" height="11" fill="#C0392B"/><rect x="666" y="748" width="4" height="11" fill="#E39B2D"/><rect x="674" y="748" width="4" height="11" fill="#6B3E1E"/></g>
+<path d="M514 768 C534 774 574 774 602 760" stroke="#3E9E5A" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M574 804 C594 798 624 798 640 812" stroke="#E8C51E" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M694 768 C706 788 706 808 694 826" stroke="#F2F2EF" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M584 668 C584 692 504 694 504 724" stroke="#D63A2F" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M602 668 C602 692 564 694 564 724" stroke="#232624" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M620 668 C620 692 640 694 640 724" stroke="#E8C51E" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M676 668 C676 692 696 694 696 724" stroke="#2C6FC0" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<g filter="url(#sh)">
+<rect x="776" y="470" width="250" height="166" rx="8" fill="url(#pi)"/>
+<circle cx="788" cy="482" r="6" fill="#1E4231" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="788" cy="624" r="6" fill="#1E4231" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="956" cy="482" r="6" fill="#1E4231" stroke="#C9A44C" stroke-width="2"/>
+<circle cx="956" cy="624" r="6" fill="#1E4231" stroke="#C9A44C" stroke-width="2"/>
+<rect x="802" y="476" width="186" height="22" rx="1" fill="#232624"/>
+<rect x="806" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="806" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="815" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="815" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="824" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="824" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="833" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="833" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="842" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="842" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="851" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="851" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="860" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="860" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="869" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="869" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="878" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="878" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="887" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="887" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="896" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="896" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="905" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="905" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="914" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="914" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="923" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="923" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="932" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="932" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="941" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="941" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="950" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="950" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="959" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="959" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="968" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="968" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="977" y="480" width="4" height="4" fill="#C9A44C"/>
+<rect x="977" y="489" width="4" height="4" fill="#C9A44C"/>
+<rect x="838" y="536" width="62" height="62" rx="6" fill="url(#steel)" stroke="#7E8689"/><rect x="910" y="542" width="42" height="50" rx="2" fill="#2E312F"/>
+<rect x="962" y="552" width="18" height="18" rx="2" fill="#2E312F"/>
+<rect x="990" y="486" width="56" height="42" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="494" width="40" height="26" rx="2" fill="#6F777A" opacity=".55"/>
+<rect x="990" y="534" width="56" height="42" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="542" width="40" height="26" rx="2" fill="#6F777A" opacity=".55"/>
+<rect x="990" y="582" width="56" height="48" rx="3" fill="url(#steelh)" stroke="#7E8689"/><rect x="998" y="590" width="40" height="32" rx="2" fill="#6F777A" opacity=".55"/>
+<rect x="796" y="624" width="22" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
+<rect x="834" y="624" width="26" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
+<rect x="872" y="624" width="26" height="16" rx="3" fill="url(#steel)" stroke="#7E8689"/>
+<rect x="922" y="624" width="32" height="9" rx="1" fill="#E7DFC6" stroke="#B9AF92"/>
+</g>
+<circle id="btnring" cx="555" cy="815" r="19" fill="none" stroke="#F25C19" stroke-width="4" opacity="0"/>
+<circle id="btnhit" cx="555" cy="815" r="26" fill="transparent"/>
+</g>
+<g id="plug" filter="url(#shs)"><rect x="822" y="473" width="36" height="32" rx="4" fill="#24506F"/><rect x="806" y="478" width="16" height="22" rx="2" fill="#C3C9CB"/></g>
+<path d="M700 186 C660 330 458 250 458 452 V690 C458 742 452 768 428 768" stroke="#D63A2F" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<path d="M729 206 C690 360 476 290 476 470 V716 C476 780 462 812 428 812" stroke="#232624" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#shs)"/>
+<g id="motor" transform="translate(880 -20) scale(1.2)">
+<path d="M-128 128 L-150 172 M-108 146 L-126 188" stroke="#C9A44C" stroke-width="9" stroke-linecap="round"/>
+<circle r="196" fill="url(#can)" filter="url(#sh)"/><circle r="190" fill="none" stroke="#F3F5F5" stroke-width="2" opacity=".8"/><circle r="172" fill="#1B2621" stroke="#7E8689" stroke-width="3"/>
+<circle cx="-129" cy="-129" r="7" fill="#7E8689"/><circle cx="129" cy="-129" r="7" fill="#7E8689"/><circle cx="-129" cy="129" r="7" fill="#7E8689"/><circle cx="129" cy="129" r="7" fill="#7E8689"/>
+<path d="M89.6 -143.3A169 169 0 0 1 89.6 143.3L80.5 128.9A152 152 0 0 0 80.5 -128.9Z" fill="#59635F"/><path d="M-89.6 143.3A169 169 0 0 1 -89.6 -143.3L-80.5 -128.9A152 152 0 0 0 -80.5 128.9Z" fill="#59635F"/>
+<g id="rotor"><circle r="60" fill="#2E312F"/><g id="pole"><path d="M-30 -56 L-53 -120 Q0 -134 53 -120 L30 -56 Q0 -64 -30 -56Z" fill="url(#copper)"/><path d="M-33.0 -61.0 Q0 -68 33.0 -61.0M-35.3 -68.0 Q0 -75 35.3 -68.0M-37.6 -75.0 Q0 -82 37.6 -75.0M-39.9 -82.0 Q0 -89 39.9 -82.0M-42.2 -89.0 Q0 -96 42.2 -89.0M-44.5 -96.0 Q0 -103 44.5 -96.0M-46.8 -103.0 Q0 -110 46.8 -103.0M-49.2 -110.0 Q0 -117 49.2 -110.0M-51.5 -117.0 Q0 -124 51.5 -117.0" fill="none" stroke="#6E3818" stroke-width="2" opacity=".7"/><path d="M-70.8 -127.7A146 146 0 0 1 70.8 -127.7L61.6 -111.1A127 127 0 0 0 -61.6 -111.1Z" fill="#AEB6B8" stroke="#6F777A" stroke-width="1.5"/></g><use href="#pole" transform="rotate(72)"/><use href="#pole" transform="rotate(144)"/><use href="#pole" transform="rotate(216)"/><use href="#pole" transform="rotate(288)"/>
+<path d="M-70.8 -127.7A146 146 0 0 1 70.8 -127.7L61.6 -111.1A127 127 0 0 0 -61.6 -111.1Z" fill="#F25C19"/>
+<circle r="50" fill="#2E312F"/><path d="M2.5 -47.9A48 48 0 0 1 44.8 -17.2L28.9 -11.1A31 31 0 0 0 1.6 -31.0Z" fill="#B8733F"/><path d="M46.4 -12.4A48 48 0 0 1 30.2 37.3L19.5 24.1A31 31 0 0 0 29.9 -8.0Z" fill="#B8733F"/><path d="M26.1 40.3A48 48 0 0 1 -26.1 40.3L-16.9 26.0A31 31 0 0 0 16.9 26.0Z" fill="#B8733F"/><path d="M-30.2 37.3A48 48 0 0 1 -46.4 -12.4L-29.9 -8.0A31 31 0 0 0 -19.5 24.1Z" fill="#B8733F"/><path d="M-44.8 -17.2A48 48 0 0 1 -2.5 -47.9L-1.6 -31.0A31 31 0 0 0 -28.9 -11.1Z" fill="#B8733F"/><circle r="29" fill="url(#steel)" stroke="#6F777A" stroke-width="1.5"/><path d="M-13 -10 H13 A16.4 16.4 0 1 1 -13 -10Z" fill="#5E6668"/></g>
+<circle r="170" fill="url(#gloss)" pointer-events="none"/></g>
+</svg>
+  <div class="led hero-led" id="ledbox"><canvas id="led" width="232" height="48" aria-hidden="true"></canvas>
+   <p class="st" id="ledst" aria-live="polite">Link OK</p>
+   <div class="row"><button type="button" id="cut">Cut the link</button><button type="button" id="rst">Press reset</button><button type="button" id="hold">Pause</button></div>
+   <p class="small hero-note">Cut the link and see how long the motor takes to stop. Simulated with my Arduino code's timing rule.</p></div></div>
  <div class="lede">
   <h2>I build motor-control systems that stop safely when the network fails.</h2>
   <p class="b">Firmware runs the motor, a Raspberry Pi supervises it, and a watchdog cuts power if the link goes silent for two seconds.</p>
-  <p class="m small soft">Mechatronics Engineering at Kent State, class of 2028. Looking for summer and fall 2027 internships and co-ops. Based in Kent, OH, and open to relocation.</p>
   <div class="acts"><a class="btn" href="assets/resume.pdf">Download resume</a><a class="link" href="mailto:norbukhangsampa11@gmail.com">Email me</a></div>
+  <p class="m small soft">Mechatronics Engineering at Kent State, class of 2028. Looking for summer and fall 2027 internships and co-ops. Based in Kent, OH, and open to relocation.</p>
  </div>
 </section>
 
@@ -56,9 +241,6 @@
    <div><dt>Safety rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
    <div><dt>Reset</dt><dd>Physical button only</dd></div>
    <div><dt>Tested</dt><dd>20 link-cut trials, logged to CSV</dd></div></dl></div>
-  <div class="led" id="ledbox"><canvas id="led" width="232" height="48" aria-hidden="true"></canvas>
-   <p class="st" id="ledst" aria-live="polite">Link OK, heartbeat every 200 ms.</p>
-   <div class="row"><button type="button" id="cut">Cut the link</button><button type="button" id="rst">Press reset</button><span class="small note">Simulated with the firmware's timing rule</span></div></div>
   <div class="plinks"><a class="link" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Source on GitHub</a></div>
  </div>
 </section>
@@ -84,30 +266,10 @@
 
 <!-- 03 PI SENTINEL -->
 <section class="spread r" id="sentinel-project" aria-labelledby="sentinel-title">
- <div class="obj"><figure class="plotfig trk">
-  <div class="trk-panel">
-   <p class="trk-hud" aria-hidden="true"><span>Offset <b data-out="off">+048 px</b></span><span>Hold zone <b>±20 px</b></span><span>Gain <b>0.05° per px</b></span><span>Servo step <b data-out="cmd">−2.40°</b></span></p>
-   <p class="trk-state" data-out="state" aria-hidden="true">Tracking: the servo steps toward the target.</p>
-   <div class="trk-view" data-track role="slider" tabindex="0" aria-label="Target position in the camera frame" aria-valuemin="-320" aria-valuemax="319" aria-valuenow="48" aria-valuetext="+048 px from center, tracking, servo step minus 2.40 degrees this frame" aria-describedby="trk-help">
-    <svg class="trk-svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
-     <rect class="trk-frame" x="1" y="1" width="638" height="300" rx="4"/>
-     <rect class="trk-zone" x="300" y="2" width="40" height="298"/>
-     <path class="trk-zone-edge" d="M300 2V300M340 2V300"/>
-     <path class="trk-grid" d="M2 176H638M80 168V184M160 168V184M240 168V184M400 168V184M480 168V184M560 168V184"/>
-     <path class="trk-err" data-out="errline" d="M320 176H368"/>
-     <circle class="trk-ring" data-out="ring" cx="368" cy="176" r="24"/>
-     <circle class="trk-target" data-out="target" cx="368" cy="176" r="14"/>
-     <path class="trk-grid" d="M320 302V318"/>
-     <rect class="trk-servo" x="284" y="328" width="72" height="56" rx="4"/>
-     <g data-out="horn" transform="rotate(2.40 320 340)"><rect class="trk-horn" x="314" y="286" width="12" height="62" rx="6"/></g>
-     <circle class="trk-pivot" cx="320" cy="340" r="4"/>
-    </svg>
-   </div>
-   <div class="trk-row"><button class="bench-btn" type="button" data-step="-40">40 px left</button><button class="bench-btn" type="button" data-step="center">Center</button><button class="bench-btn" type="button" data-step="40">40 px right</button><span class="small note">Simulated with the rule in sentinel.py</span></div>
-   <p class="sr-only" id="trk-help">Simulated. Move the target with the pointer, by dragging, with the arrow keys, or with the buttons. In a 640 px frame the offset is the target's distance from center. Within 20 px the servo holds still; beyond that the code changes the servo angle by 0.05 degrees per pixel of offset each frame, toward the target.</p>
-   <p class="sr-only" role="status" data-out="announce"></p>
-  </div>
-  <figcaption class="small soft">The tracking rule from sentinel.py, simulated: move the target and read the servo step it would command for that frame.</figcaption>
+ <div class="obj"><figure class="plotfig mount">
+  <div class="mount-view"><canvas id="mount" tabindex="0" role="img" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="js/mount-data.js" data-still="assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
+  <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
+  <figcaption class="small soft">The mount Binayak Silwal and I designed, in 3D from our CAD files. Pull it apart, or drag or use the arrow keys to look around. The servo is meant to turn the orange bracket; here it follows your pointer. Not printed yet.</figcaption>
  </figure></div>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
@@ -127,7 +289,7 @@
 
 <!-- 04 PID -->
 <section class="spread" id="pid-project" aria-labelledby="pid-title">
- <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response. Solid: retuned gains. Dashed: baseline gains.</figcaption></figure></div>
+ <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response, drawn at its actual speed. Solid: retuned gains. Dashed: baseline gains.</figcaption><button class="bench-btn" type="button" id="race">Run it again</button></figure></div>
  <div class="info">
   <span class="tape">MATLAB, fall 2025</span>
   <h3 class="wide" id="pid-title">PID speed control</h3>
@@ -184,9 +346,9 @@
 <script src="js/firmware.js"></script>
 <script src="js/pid-data.js"></script>
 <script src="js/pid-plot.js"></script>
-<script src="js/sentinel-sim.js"></script>
+<script src="js/mount.js"></script>
 <script src="js/dither.js"></script>
-<script src="js/led.js"></script>
+<script src="js/hero.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

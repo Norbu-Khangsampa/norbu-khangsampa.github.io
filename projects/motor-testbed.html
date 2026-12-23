@@ -19,6 +19,7 @@
 <link rel="preload" href="../assets/fonts/archivo-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/motion.css">
 </head>
 <body>
 
@@ -30,7 +31,7 @@
 
 <section class="cs-head">
  <span class="tape">Personal build, fall 2026</span>
- <h1 class="wide cs-title">Motor control watchdog</h1>
+ <h1 id="watchdog-title" class="wide cs-title">Motor control watchdog</h1>
  <p class="cs-lede">If the network drops, the motor stops by itself and stays stopped until a person resets it.</p>
  <p class="cs-sub">A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and the watchdog lives on the Arduino.</p>
  <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduino-motor-watchdog/blob/main/docs/stop_time_test.md">Stop-time test data</a></div>

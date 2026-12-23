@@ -18,6 +18,7 @@
 <link rel="preload" href="../assets/fonts/archivo-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/motion.css">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
 
 <section class="cs-head">
  <span class="tape">Personal build, spring 2026</span>
- <h1 class="wide cs-title">Pi Sentinel</h1>
+ <h1 id="sentinel-title" class="wide cs-title">Pi Sentinel</h1>
  <p class="cs-lede">A camera designed to keep a colored target centered by turning itself with a servo.</p>
  <p class="cs-sub">A Raspberry Pi 5 reads an IMX219 camera, finds the target's color in each frame, and steps an SG90 servo toward it. Inside a 20 px zone around center it holds still, which is meant to stop the camera twitching over small errors. It runs headless. There's also a systemd service to start it at boot, but I haven't tested that yet.</p>
  <div class="acts"><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Code on GitHub</a><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel/blob/main/docs/test-plan.md">Test plan and raw data</a></div>
@@ -113,12 +114,11 @@
    <div><dt>Status</dt><dd>Ready to 3D print</dd></div></dl></div>
  </div>
 </section>
-<div class="cs-pair">
- <figure><img src="../assets/photos/camera-mount-assembled.webp" width="760" height="760" alt="CAD model of the camera mount: a camera in a red bracket above a round servo housing, on a yellow mast with a heavy round base." loading="lazy" decoding="async">
-  <figcaption class="small soft">CAD model, assembled.</figcaption></figure>
- <figure><img src="../assets/photos/camera-mount-exploded.webp" width="760" height="760" alt="The same CAD model pulled apart to show the camera, bracket, servo horn, servo, housing, mast, base and pads." loading="lazy" decoding="async">
-  <figcaption class="small soft">The same model, pulled apart in the order it goes together.</figcaption></figure>
-</div>
+<div class="cs-mount"><figure class="plotfig mount">
+  <div class="mount-view"><canvas id="mount" tabindex="0" role="img" aria-label="3D CAD model of the camera mount: pads, base, mast, base plate, servo cradle, servo, horn, and an orange bracket holding the camera." data-parts="../js/mount-data.js" data-still="../assets/photos/camera-mount-assembled.webp"></canvas><div id="mount-names" class="small" aria-hidden="true"></div></div>
+  <label class="mount-ctl small"><span>Together</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Pull the mount apart"><span>Apart</span></label>
+  <figcaption class="small soft">The mount Binayak Silwal and I designed, in 3D from our CAD files. Pull it apart, or drag or use the arrow keys to look around. The servo is meant to turn the orange bracket; here it follows your pointer. Not printed yet.</figcaption>
+ </figure></div>
 
 <section class="cs-sec" aria-labelledby="wrong-title">
  <h2 class="wide" id="wrong-title">What went wrong</h2>
@@ -146,6 +146,7 @@
 </footer>
 
 <script src="../js/sentinel-sim.js"></script>
+<script src="../js/mount.js"></script>
 <script src="../js/site.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 # Run from the repo root: sh scripts/check-design.sh
 fail=0
 PAGES="index.html projects/*.html"
-CSS="css/style.css"
+CSS="css/style.css css/motion.css"
 
 check() {
   # $1 = description, $2 = extended regex, rest = files
@@ -14,8 +14,11 @@ check() {
   fi
 }
 
-# Colour: every colour lives in css/tokens.css (drawings in js/drawings.js are illustrations)
-check "hex colour outside css/tokens.css" '#[0-9A-Fa-f]{3,8}\b' $CSS $PAGES js/firmware.js js/led.js js/pid-plot.js js/dither.js js/site.js js/bench.js js/sentinel-sim.js
+# Colour: every colour lives in css/tokens.css. The hero drawing in index.html is an
+# illustration with its own material colours, so it's left out of this check.
+sed '/<svg class="rig-img"/,/<\/svg>/d' index.html > .check-index.html
+check "hex colour outside css/tokens.css" '#[0-9A-Fa-f]{3,8}\b' $CSS .check-index.html projects/*.html js/firmware.js js/hero.js js/mount.js js/pid-plot.js js/dither.js js/site.js js/bench.js js/sentinel-sim.js
+rm -f .check-index.html
 # Type: nothing under 14px
 check "font-size below 14px" 'font-size:[[:space:]]*(1[0-3]|[0-9])(\.[0-9]+)?px|font:[^;]*[[:space:]](1[0-3]|[0-9])px' $CSS
 # Spacing: margin, padding and gap px values are multiples of 4
