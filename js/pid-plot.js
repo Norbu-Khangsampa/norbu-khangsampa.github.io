@@ -9,7 +9,7 @@
   var green = css.getPropertyValue('--green').trim();
   var soft = css.getPropertyValue('--green-soft').trim();
   var orange = css.getPropertyValue('--orange').trim();
-  var lastW = 0;
+  var lastW = 0, show = null, raf = null;
 
   function draw() {
     var W = Math.round(svg.getBoundingClientRect().width) || 760;
@@ -48,13 +48,40 @@
       line(px, py + ph, px + pw, py + ph, 'stroke="' + green + '" stroke-width="2"') +
       line(px, py, px, py + ph, 'stroke="' + green + '" stroke-width="2"') +
       line(px, Y(1), px + pw, Y(1), 'stroke="' + green + '" stroke-dasharray="4 6" opacity=".5"') +
+      '<clipPath id="race-clip"><rect id="race-rect" x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#race-clip)">' +
       '<path d="' + path(D.baseline.y) + '" fill="none" stroke="' + soft + '" stroke-width="2" stroke-dasharray="8 6"/>' +
       '<path d="' + path(D.retuned.y) + '" fill="none" stroke="' + green + '" stroke-width="4"/>' +
       line(X(tr), py, X(tr), py + ph, 'stroke="' + orange + '" stroke-width="2"') +
-      '<text x="' + lx1 + '" y="' + ly1 + '" font-family="Archivo" font-weight="700" font-size="14" fill="' + green + '">Retuned settles at ' + tr.toFixed(2) + ' s</text>' +
       line(X(tb), py, X(tb), py + ph, 'stroke="' + soft + '" stroke-dasharray="2 4"') +
-      '<text x="' + lx2 + '" y="' + ly2 + '" font-family="Archivo" font-size="14" fill="' + soft + '">Baseline, ' + tb.toFixed(2) + ' s</text>';
+      '</g><text id="label-r" x="' + lx1 + '" y="' + ly1 + '" font-family="Archivo" font-weight="700" font-size="14" fill="' + green + '">Retuned settles at ' + tr.toFixed(2) + ' s</text>' +
+      '<text id="label-b" x="' + lx2 + '" y="' + ly2 + '" font-family="Archivo" font-size="14" fill="' + soft + '">Baseline, ' + tb.toFixed(2) + ' s</text>' +
+      '<circle id="dot-b" r="6" fill="' + soft + '" opacity="0"/><circle id="dot-r" r="9" fill="' + orange + '" opacity="0"/>';
+    show = function (t) {
+      var on = t < D.span, i = Math.min(Math.round(t / D.dt), D.retuned.y.length - 1);
+      document.getElementById('race-rect').setAttribute('width', on ? X(t) : W);
+      document.getElementById('label-r').setAttribute('opacity', t >= tr ? 1 : 0);
+      document.getElementById('label-b').setAttribute('opacity', t >= tb ? 1 : 0);
+      [['dot-b', D.baseline.y], ['dot-r', D.retuned.y]].forEach(function (p) {
+        var d = document.getElementById(p[0]);
+        d.setAttribute('cx', X(t)); d.setAttribute('cy', Y(p[1][i])); d.setAttribute('opacity', on ? 1 : 0);
+      });
+    };
   }
+  // Draw the curves at the speed the simulated motor would respond (2.5 s in all)
+  function race() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cancelAnimationFrame(raf);
+    var t0 = performance.now();
+    (function tick(now) {
+      var t = Math.max(0, ((now || t0) - t0) / 1000);
+      show(t);
+      if (t < D.span) raf = requestAnimationFrame(tick);
+    })();
+  }
+  document.getElementById('race').addEventListener('click', race);
+  new IntersectionObserver(function (es, ob) {
+    if (es[0].isIntersecting) { ob.disconnect(); race(); }
+  }, { threshold: 0.6 }).observe(svg);
   var pending = false;
   window.addEventListener('resize', function () {
     if (pending) return;
